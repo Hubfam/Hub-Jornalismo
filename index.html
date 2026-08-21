@@ -132,10 +132,13 @@ section[hidden]{display:none!important}
 .due{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:13px;
   background:var(--surface);padding:12px 14px;transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .22s var(--ease-out),transform .22s var(--ease-out),opacity .18s ease;cursor:pointer}
 .due:hover{border-color:var(--line-2);background:var(--surface-2)}
+.due{position:relative;overflow:hidden;padding-left:17px}
+.due::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cc,var(--line-2))}
 .due .bd{flex:1;min-width:0}
+.due .tail{display:flex;align-items:center;gap:9px;flex-shrink:0;margin-left:auto}
 .due .ttl{font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
 .due .meta{font-size:11px;color:var(--txt-3);margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.due .meta .cdot{width:7px;height:7px;border-radius:50%;background:var(--cc,var(--txt-3));flex-shrink:0}
+
 .due.done .ttl{text-decoration:line-through;color:var(--txt-3)}
 .badge{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
   padding:4px 8px;border-radius:8px;white-space:nowrap;flex-shrink:0;
@@ -146,6 +149,44 @@ section[hidden]{display:none!important}
 .chk svg{width:12px;height:12px;opacity:0;color:var(--onaccent)}
 .chk.on{background:var(--green);border-color:var(--green)}
 .chk.on svg{opacity:1}
+
+/* botão de abrir matéria */
+.ccard .openbtn{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:13px;
+  border:1px solid color-mix(in srgb,var(--cc) 32%,var(--line));
+  background:color-mix(in srgb,var(--cc) 10%,transparent);color:var(--cc);
+  border-radius:11px;padding:10px;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  transition:background-color .18s ease,border-color .18s ease}
+.ccard .openbtn .ar2{transition:transform .22s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+  .ccard:hover .openbtn{background:color-mix(in srgb,var(--cc) 20%,transparent);border-color:var(--cc)}
+  .ccard:hover .openbtn .ar2{transform:translateX(3px)}
+}
+html[data-theme="light"] .ccard .openbtn{color:color-mix(in srgb,var(--cc) 62%,#000)}
+
+/* prazos: botão abrir */
+.due .go2{flex-shrink:0;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-2);
+  background:var(--bg-2);color:var(--txt-2);border-radius:9px;padding:7px 11px;font-size:11.5px;font-weight:600;
+  text-decoration:none;white-space:nowrap;
+  transition:color .18s ease,border-color .18s ease,background-color .18s ease,transform .12s var(--ease-out)}
+.due .go2:hover{color:var(--txt);border-color:var(--cc);background:color-mix(in srgb,var(--cc) 12%,var(--bg-2))}
+.due .go2:active{transform:scale(.96)}
+.due.work{border-color:color-mix(in srgb,var(--cc) 26%,var(--line));
+  background:linear-gradient(120deg,color-mix(in srgb,var(--cc) 7%,var(--surface)),var(--surface) 55%)}
+.due .kind{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--cc);border:1px solid color-mix(in srgb,var(--cc) 34%,transparent);
+  background:color-mix(in srgb,var(--cc) 10%,transparent);border-radius:6px;padding:3px 7px;
+  margin-right:8px;vertical-align:1px}
+html[data-theme="light"] .due .kind{color:color-mix(in srgb,var(--cc) 60%,#000)}
+@media(max-width:560px){
+  .due-list .due{flex-wrap:wrap;align-items:flex-start;padding-bottom:13px}
+  .due-list .due .chk{margin-top:2px}
+  .due-list .due .bd{flex:1 1 0;min-width:0}
+  .due-list .due .tail{width:100%;margin-left:0;gap:10px;margin-top:6px}
+  .due-list .due .badge{align-self:center}
+  .due-list .due .go2{flex:1 1 auto;justify-content:center;padding:10px 12px;font-size:12px}
+  .due-list .due .ttl{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+  .due-list .due .kind{margin-right:0}
+}
 
 /* AGENDA */
 .sched-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:14px}
@@ -930,7 +971,7 @@ html[data-theme="light"] .themebtn .sun{display:none}
     "titleAccent": "FAM 26/2",
     "eyebrow": "Hub jornalismo",
     "intro": "Este hub reúne conteúdos e recursos essenciais de apoio aos estudantes do <strong>3º e 4º semestre de Jornalismo</strong> da <a href=\"https://www.vemprafam.com.br\" target=\"_blank\" rel=\"noopener\">FAM</a>. Utilize-o como sua fonte principal de consulta sempre que necessário.",
-    "updated": "Atualizado na sexta-feira, 21 de agosto de 2026, às 16h33.",
+    "updated": "Atualizado na sexta-feira, 21 de agosto de 2026, às 16h55.",
     "semStart": "2026-08-10",
     "semEnd": "2026-12-23",
     "room": "4º andar",
@@ -2362,6 +2403,22 @@ function initials(n){var p=(n||"?").trim().split(/\s+/);return ((p[0]||"?")[0]+(
 function gridDay(d){var g=DB.grid[String(d)];if(!g){g=[];DB.grid[String(d)]=g;}while(g.length<DB.slots.length)g.push("");return g;}
 function allTasks(){var o=[];DB.courses.forEach(function(c){(c.tasks||[]).forEach(function(t){o.push({t:t,c:c});});});
   o.sort(function(a,b){return (a.t.due||"9999").localeCompare(b.t.due||"9999");});return o;}
+function allDue(){
+  var o=[];
+  DB.courses.forEach(function(c){
+    (c.tasks||[]).forEach(function(t){
+      o.push({kind:"task",id:t.id,title:t.title,due:t.due,done:!!t.done,type:t.type,extra:t.theme,c:c});
+    });
+    (c.works||[]).forEach(function(w){
+      if(w.on===false || !w.deadline) return;
+      var ts=(w.themes||[]).length, gs=(w.groups||[]).length;
+      o.push({kind:"work",id:w.id,title:w.title||"Trabalho",due:w.deadline,done:false,
+        type:"Trabalho em grupo",extra:(gs?gs+(gs>1?" grupos":" grupo"):(ts?ts+" temas":"")),c:c,w:w});
+    });
+  });
+  o.sort(function(a,b){ return (a.due||"9999").localeCompare(b.due||"9999"); });
+  return o;
+}
 function allFeed(){var o=[];DB.courses.forEach(function(c){(c.feed||[]).forEach(function(f){o.push({f:f,c:c});});});
   o.sort(function(a,b){return (b.f.date||"").localeCompare(a.f.date||"");});return o;}
 function avatarHTML(t,size){
@@ -2444,37 +2501,47 @@ function dueBadge(due,done){
   return {txt:"Em "+n+" dias",c:"#6f6d7b"};
 }
 function dueRow(x){
-  var b=dueBadge(x.t.due,x.t.done);
-  return '<div class="due'+(x.t.done?" done":"")+'" data-c="'+x.c.id+'" data-k="'+x.t.id+'" style="--cc:'+x.c.color+'">'
-    +(PUBLIC?"":'<button class="chk'+(x.t.done?" on":"")+'" data-toggle aria-label="Concluir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>')
-    +'<div class="bd"><div class="ttl">'+esc(x.t.title)+"</div>"
-    +'<div class="meta"><span class="cdot"></span>'+esc(x.c.name)
-    +(x.t.type?" · "+esc(x.t.type):"")+(x.t.due?" · "+dLong(x.t.due):"")+"</div></div>"
-    +'<span class="badge" style="--bc:'+b.c+'">'+b.txt+"</span></div>";
+  var bd=dueBadge(x.due,x.done);
+  var link=x.kind==="work" ? "#/m/"+x.c.id+"/t/"+x.id : "#/m/"+x.c.id;
+  var meta=[esc(x.c.name)];
+  if(x.type) meta.push(esc(x.type));
+  if(x.due) meta.push(dLong(x.due));
+  if(x.extra) meta.push(esc(x.extra));
+  return '<div class="due'+(x.done?" done":"")+(x.kind==="work"?" work":"")+'" data-c="'+x.c.id
+    +'" data-k="'+x.id+'" data-kind="'+x.kind+'" data-go="'+link+'" style="--cc:'+x.c.color+'">'
+    +(x.kind==="task"&&!PUBLIC
+      ? '<button class="chk'+(x.done?" on":"")+'" data-toggle aria-label="Concluir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>'
+      : "")
+    +'<div class="bd"><div class="ttl">'+(x.kind==="work"?'<span class="kind">Trabalho</span>':"")+esc(x.title)+"</div>"
+    +'<div class="meta">'+meta.join(" · ")+"</div></div>"
+    +'<div class="tail"><span class="badge" style="--bc:'+bd.c+'">'+bd.txt+"</span>"
+    +'<a class="go2" href="'+link+'">'+(x.kind==="work"?"Abrir trabalho":"Abrir matéria")+' &rsaquo;</a></div></div>';
 }
 function renderDue(){
-  var open=allTasks().filter(function(x){return !x.t.done;}), done=allTasks().filter(function(x){return x.t.done;});
+  var todos=allDue();
+  var open=todos.filter(function(x){return !x.done;}), done=todos.filter(function(x){return x.done;});
   var w=$("#dueWrap");
-  if(!open.length&&!done.length){
-    w.innerHTML='<div class="empty-state"><b>Nenhuma tarefa cadastrada</b>'
-      +(PUBLIC?"As entregas aparecem aqui assim que a coordenação publicar."
-             :"Abra uma disciplina e toque em “+ Adicionar tarefa”.")+"</div>";
+  if(!todos.length){
+    w.innerHTML='<div class="empty-state"><b>Nenhuma entrega cadastrada</b>'
+      +(PUBLIC?"As tarefas e os trabalhos com prazo aparecem aqui."
+             :"Abra uma disciplina e cadastre tarefas ou defina o prazo de um trabalho.")+"</div>";
     return;
   }
   var h="";
   if(open.length) h+='<div class="due-list">'+open.slice(0,8).map(dueRow).join("")+"</div>";
-  else h+='<div class="empty-state" style="padding:22px"><b>Tudo em dia 🎉</b>Nenhuma tarefa pendente.</div>';
+  else h+='<div class="empty-state" style="padding:22px"><b>Tudo em dia 🎉</b>Nenhuma entrega pendente.</div>';
   if(done.length) h+='<div style="margin-top:12px"><div class="lbl" style="margin-bottom:8px">Concluídas ('+done.length+')</div>'
     +'<div class="due-list">'+done.slice(0,4).map(dueRow).join("")+"</div></div>";
   w.innerHTML=h;
   $$(".due",w).forEach(function(el){
     el.addEventListener("click",function(ev){
-      var c=course(el.getAttribute("data-c")),k=el.getAttribute("data-k");
-      if(!PUBLIC && ev.target.closest("[data-toggle]")){
+      if(ev.target.closest(".go2")) return;
+      var c=course(el.getAttribute("data-c")), k=el.getAttribute("data-k");
+      if(!PUBLIC && el.getAttribute("data-kind")==="task" && ev.target.closest("[data-toggle]")){
         (c.tasks||[]).forEach(function(t){if(t.id===k)t.done=!t.done;});
         save(); renderDue(); renderCourses(); if(openCourseId===c.id) renderCourseBody(); return;
       }
-      goCourse(c.id);
+      location.hash=el.getAttribute("data-go");
     });
   });
 }
@@ -2539,13 +2606,16 @@ function renderCourses(){
     var tc=teacher(c.teacher),dias=[];
     for(var d=1;d<=5;d++) if(gridDay(d).indexOf(c.id)>=0) dias.push(DIAS3[d]);
     var pend=(c.tasks||[]).filter(function(t){return !t.done;}).length, aulas=(c.feed||[]).length;
+    var trab=(c.works||[]).filter(function(w){return w.on!==false;}).length;
     return '<button class="ccard" data-c="'+c.id+'" style="--cc:'+c.color+'"><div class="top-bar"></div>'
       +"<h3>"+esc(c.name)+"</h3>"
       +'<div class="who">'+avatarHTML(tc,"s24")+"<span>"+(tc?esc(tc.name):"Professor(a) a confirmar")+"</span></div>"
       +'<div class="meta">'+(dias.length?'<span class="pill acc">'+dias.join(" · ")+"</span>":"")
       +'<span class="pill">'+esc(c.room||DB.meta.room)+"</span></div>"
-      +'<div class="stats"><div><b>'+pend+"</b>tarefas abertas</div><div><b>"+aulas+"</b>aulas no feed</div>"
-      +'<div style="margin-left:auto;align-self:center;font-size:11px;color:var(--txt-3);font-weight:600">abrir &rsaquo;</div></div></button>';
+      +'<div class="stats"><div><b>'+pend+'</b>tarefas</div>'
+      +'<div><b>'+trab+'</b>'+(trab===1?"trabalho":"trabalhos")+'</div>'
+      +'<div><b>'+aulas+'</b>aulas</div></div>'
+      +'<div class="openbtn">Abrir mat\u00e9ria <span class="ar2">&rarr;</span></div></button>';
   }).join("");
   $$("#courseCards .ccard").forEach(function(el){ el.addEventListener("click",function(){ goCourse(el.getAttribute("data-c")); }); });
 }
@@ -3331,12 +3401,13 @@ function renderPodium(){
 
 /* ---- ROTEAMENTO ---- */
 function route(){
-  var h=location.hash||"", m=h.match(/^#\/m\/([A-Za-z0-9_-]+)/);
+  var h=location.hash||"", m=h.match(/^#\/m\/([A-Za-z0-9_-]+)(?:\/t\/([A-Za-z0-9_-]+))?/);
   var main=document.querySelector("main"), cp=$("#coursePage"), foot=document.querySelector("footer");
   if(h.indexOf("#/pi")===0){
     main.hidden=true; cp.hidden=false; renderPIPage(); window.scrollTo(0,0); initReveal(); return;
   }
   if(m && course(m[1])){
+    if(m[2]){ cpTab="trabalhos"; cpWorkId=m[2]; }
     main.hidden=true; cp.hidden=false;
     renderCoursePage(m[1]);
     if(foot) foot.hidden=false;
