@@ -607,13 +607,25 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 
 
 
-/* PÓDIO VISUAL */
+/* PÓDIO VISUAL — escada: 1º no topo, 2º no meio, 3º mais abaixo */
 .podium3{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;margin-bottom:14px}
 .podium3.two{grid-template-columns:1fr 1.15fr}
+.pcol{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.pcol .pstep{flex:0 0 auto}
+.ped{margin-top:7px;border-radius:0 0 14px 14px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 24%,var(--surface)),var(--surface) 92%);
+  border:1px solid color-mix(in srgb,var(--cc) 30%,var(--line));border-top:0;
+  font-family:"Instrument Serif",Georgia,serif;color:var(--cc);line-height:1}
+.ped span{opacity:.85}
+.pcol.p1 .ped{height:78px;font-size:34px}
+.pcol.p2 .ped{height:50px;font-size:26px}
+.pcol.p3 .ped{height:28px;font-size:20px}
+.pcol.p4 .ped{display:none}
 @media(max-width:640px){
   .podium3,.podium3.two{grid-template-columns:1fr;align-items:stretch}
-  .pstep.p1{order:1}.pstep.p2{order:2}.pstep.p3{order:3}
+  .pcol.p1{order:1}.pcol.p2{order:2}.pcol.p3{order:3}
   .pstep.p1{padding-top:20px;padding-bottom:20px}
+  .ped{display:none}
 }
 .pstep{border:1px solid color-mix(in srgb,var(--cc) 34%,var(--line));border-radius:var(--radius);
   background:linear-gradient(170deg,color-mix(in srgb,var(--cc) 20%,var(--surface)),var(--surface) 68%);
@@ -646,6 +658,8 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .pstep .tmem-h{text-align:center}
 .tmem{display:flex;flex-wrap:wrap;gap:5px}
 .pstep .tmem{justify-content:center}
+.tmem.curto span{padding:3px 9px 3px 3px;font-size:11px}
+.tmem.curto span i{width:17px;height:17px;font-size:8px}
 .tmem span{display:inline-flex;align-items:center;gap:6px;background:var(--bg-2);border:1px solid var(--line);
   border-radius:999px;padding:4px 11px 4px 4px;font-size:11.5px;color:var(--txt-2);line-height:1.3;
   transition:border-color .18s ease,color .18s ease}
@@ -885,6 +899,15 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
   #editDrawer .field label{font-size:11px}
 }
 @media(min-width:1500px){ #editDrawer{width:min(1080px,88vw)} }
+/* a janela da disciplina também fica larga: é onde se escreve o resumo da aula */
+@media(min-width:1180px){
+  #courseDrawer{width:min(980px,94vw)}
+  #courseDrawer .dbody{padding:24px 28px}
+  #courseDrawer .dhead{padding:18px 26px}
+  #courseDrawer .dtabs{padding:10px 26px 0;gap:5px}
+  #courseDrawer .dtabs button{font-size:13.5px;padding:10px 14px}
+}
+@media(min-width:1500px){ #courseDrawer{width:min(1120px,88vw)} }
 
 
 /* ===== MODO CLARO ===== */
@@ -960,6 +983,238 @@ html[data-theme="light"] .themebtn .sun{display:none}
   .reveal{opacity:1!important;transform:none!important}
   .bar>i{transition-duration:.2s!important}
 }
+
+/* ================= TEXTO FORMATADO ================= */
+.rt{font-size:14.6px;line-height:1.75;color:var(--txt-2)}
+.rt>*:first-child{margin-top:0}
+.rt>*:last-child{margin-bottom:0}
+.rt p{margin:0 0 .72em}
+.rt h1,.rt h2,.rt h3,.rt h4,.rt h5,.rt h6{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;
+  font-weight:400;letter-spacing:-.01em;color:var(--txt);line-height:1.2;margin:1.15em 0 .42em}
+.rt h1{font-size:1.62em}.rt h2{font-size:1.38em}.rt h3{font-size:1.18em}
+.rt h4,.rt h5,.rt h6{font-family:inherit;font-weight:650;font-size:1em;letter-spacing:.01em}
+.rt ul,.rt ol{margin:0 0 .8em;padding-left:1.3em}
+.rt li{margin:.22em 0}
+.rt li::marker{color:var(--txt-3)}
+.rt a{color:var(--amber);text-decoration:underline;text-underline-offset:2px;
+  transition:color .18s ease,opacity .18s ease}
+.rt a:hover{opacity:.82}
+.rt strong,.rt b{color:var(--txt);font-weight:650}
+.rt em,.rt i{font-style:italic}
+.rt u{text-underline-offset:2px}
+.rt mark{background:rgba(233,180,85,.26);color:inherit;padding:.06em .24em;border-radius:4px}
+.rt blockquote{margin:.85em 0;padding:2px 0 2px 15px;border-left:3px solid var(--amber);
+  color:var(--txt);font-style:italic}
+.rt blockquote p:last-child{margin-bottom:0}
+.rt pre{background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+  overflow-x:auto;margin:.85em 0;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:12.6px;line-height:1.6}
+.rt code{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.9em;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:.08em .34em}
+.rt pre code{background:none;border:0;padding:0;font-size:inherit}
+.rt hr{border:0;border-top:1px solid var(--line);margin:1.25em 0}
+.rt img{max-width:100%;height:auto;border-radius:10px;margin:.7em 0}
+.rt figure{margin:.85em 0}
+.rt figcaption{font-size:12px;color:var(--txt-3);margin-top:6px}
+.rt table{width:100%;border-collapse:collapse;margin:.85em 0;font-size:13.4px;display:block;overflow-x:auto}
+.rt th,.rt td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.rt th{background:var(--surface-2);color:var(--txt);font-weight:600}
+.rt iframe{width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:12px;margin:.7em 0;display:block}
+.rt ul.rt-check{list-style:none;padding-left:0}
+.rt ul.rt-check li{position:relative;padding-left:27px;margin:.3em 0}
+.rt ul.rt-check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;height:16px;
+  border:1.6px solid var(--line-2);border-radius:5px;background:var(--surface-2)}
+.rt ul.rt-check li[data-ck="1"]::before{background:var(--green);border-color:var(--green)}
+.rt ul.rt-check li[data-ck="1"]::after{content:"";position:absolute;left:5.4px;top:.5em;width:4px;height:8px;
+  border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.rt ul.rt-check li[data-ck="1"]{color:var(--txt-3);text-decoration:line-through}
+
+.rt.rt-inline{display:inline;font-size:inherit;color:inherit}
+.rt.rt-inline p{display:inline;margin:0}
+
+/* ================= PÁGINA DE RESUMO DE AULA ================= */
+.au-prog{position:fixed;top:0;left:0;right:0;height:2.5px;z-index:60;background:transparent;pointer-events:none}
+.au-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--cc,var(--amber)),var(--blue));
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .1s linear}
+.au-wrap{padding-top:20px;padding-bottom:40px;max-width:940px}
+.au-topline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.au-print{margin-left:auto;background:var(--surface-2);border:1px solid var(--line);color:var(--txt-2);
+  font-size:12.5px;font-weight:600;padding:8px 13px;border-radius:10px;cursor:pointer;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .2s var(--ease-out)}
+.au-print:hover{color:var(--txt);border-color:var(--line-2)}
+.au-print:active{transform:scale(.97)}
+.au-hero{position:relative;padding:26px 0 8px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.au-eb{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:600;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--txt-3);margin-bottom:14px}
+.au-eb .cdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.au-hero h1{font-size:clamp(34px,7vw,62px);line-height:1.02;margin:0 0 14px;letter-spacing:-.022em}
+.au-dek{font-size:16.5px;line-height:1.62;color:var(--txt-2);margin:0 0 20px;max-width:64ch}
+.au-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.au-meta .mi{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:9px 13px;min-width:110px}
+.au-meta .mi small{display:block;font-size:9.8px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-3);margin-bottom:3px}
+.au-meta .mi b{font-size:13.4px;font-weight:600;color:var(--txt)}
+.au-stats{display:flex;flex-wrap:wrap;gap:20px 26px;padding:14px 0 4px;margin-bottom:12px;border-top:1px solid var(--line)}
+.au-stats .s small{display:block;font-size:9.8px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-3);margin-bottom:4px}
+.au-stats .s b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:23px;color:var(--cc,var(--amber))}
+.au-cover{margin:18px 0 0}
+.au-cover img{width:100%;border-radius:var(--radius);border:1px solid var(--line)}
+.au-cover figcaption{font-size:12px;color:var(--txt-3);margin-top:8px}
+
+.au-nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 30px;position:sticky;top:58px;z-index:20;
+  background:var(--headerbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:9px 0;border-bottom:1px solid var(--line)}
+.au-nav button{background:var(--surface-2);border:1px solid var(--line);color:var(--txt-2);
+  font-size:12.2px;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .2s var(--ease-out)}
+.au-nav button i{font-style:normal;font-size:12.5px}
+.au-nav button:hover{color:var(--txt);border-color:var(--cc,var(--line-2))}
+.au-nav button:active{transform:scale(.96)}
+
+.au-sec{margin-bottom:46px;scroll-margin-top:118px}
+.au-shead{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+.au-shead .sn{flex-shrink:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;font-weight:600;
+  color:var(--cc,var(--amber));border:1px solid color-mix(in srgb,var(--cc,#e9b455) 34%,var(--line));
+  background:color-mix(in srgb,var(--cc,#e9b455) 9%,transparent);
+  padding:5px 8px;border-radius:8px;letter-spacing:.06em;margin-top:3px}
+.au-shead h2{font-size:clamp(22px,3.6vw,31px);margin:0;line-height:1.14;letter-spacing:-.015em}
+.au-shead p{margin:7px 0 0;font-size:14px;line-height:1.62;color:var(--txt-2);max-width:62ch}
+
+.au-tldr{border:1px solid color-mix(in srgb,var(--cc,#e9b455) 30%,var(--line));border-radius:var(--radius);
+  background:linear-gradient(150deg,color-mix(in srgb,var(--cc,#e9b455) 8%,var(--surface)),var(--surface));
+  padding:20px 22px}
+.au-tldr .rt{font-size:15.3px;color:var(--txt)}
+
+.au-tl{position:relative;padding-left:4px}
+.au-tl::before{content:"";position:absolute;left:64px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.au-tli{position:relative;display:grid;grid-template-columns:64px 1fr;gap:22px;padding:0 0 22px}
+.au-tli .yr{text-align:right;padding-top:2px;position:relative}
+.au-tli .yr b{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;font-weight:600;color:var(--cc)}
+.au-tli .yr::after{content:"";position:absolute;right:-22.5px;top:7px;width:9px;height:9px;border-radius:50%;
+  background:var(--cc);box-shadow:0 0 0 4px var(--bg)}
+.au-tli .bd{border:1px solid var(--line);background:var(--surface);border-radius:13px;padding:14px 16px;
+  transition:border-color .22s ease,transform .28s var(--ease-out)}
+.au-tli .bd h4{margin:0 0 5px;font-size:15px;font-weight:650;color:var(--txt);line-height:1.3}
+.au-tli .era{display:inline-block;font-size:9.6px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--cc);margin-bottom:7px}
+@media(hover:hover) and (pointer:fine){.au-tli:hover .bd{border-color:color-mix(in srgb,var(--cc) 44%,var(--line));transform:translateX(3px)}}
+
+.au-temas{display:grid;gap:18px}
+.au-tema{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:22px}
+.au-tema .eb{font-size:9.8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cc);margin-bottom:9px}
+.au-tema h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:24px;line-height:1.18;
+  letter-spacing:-.015em;margin:0 0 12px;color:var(--txt)}
+.au-fig{margin:0 0 14px}
+.au-fig img{width:100%;border-radius:11px;border:1px solid var(--line)}
+.au-fig figcaption{font-size:11.6px;color:var(--txt-3);margin-top:7px}
+.au-note{margin-top:14px;border-left:3px solid var(--blue);background:rgba(111,168,255,.07);
+  border-radius:0 10px 10px 0;padding:11px 14px}
+.au-note>b{display:block;font-size:9.8px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:5px}
+.au-note .rt{font-size:13.6px}
+.au-refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.au-refs a,.au-refs span{font-size:11.6px;font-weight:600;color:var(--txt-3);background:var(--surface-2);
+  border:1px solid var(--line);border-radius:8px;padding:5px 9px;text-decoration:none;
+  transition:color .18s ease,border-color .18s ease}
+.au-refs a i{font-style:normal;opacity:.6}
+.au-refs a:hover{color:var(--txt);border-color:var(--line-2)}
+
+.au-casos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.au-caso{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:20px}
+.au-caso .cn{position:absolute;top:14px;right:16px;font-family:"Instrument Serif",Georgia,serif;font-size:34px;
+  line-height:1;color:color-mix(in srgb,var(--cc) 32%,transparent)}
+.au-caso h4{margin:0 0 10px;font-size:16px;font-weight:650;color:var(--txt);line-height:1.3;padding-right:44px}
+
+.au-quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.au-quote{position:relative;margin:0;border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(160deg,var(--surface-2),var(--surface));padding:26px 22px 20px;overflow:hidden}
+.au-quote.big{grid-column:1/-1}
+.au-quote .qm{position:absolute;top:-14px;left:14px;font-family:"Instrument Serif",Georgia,serif;
+  font-size:88px;line-height:1;color:color-mix(in srgb,var(--cc,#e9b455) 22%,transparent);pointer-events:none}
+.au-quote blockquote{margin:0;position:relative;font-family:"Instrument Serif",Georgia,serif;font-weight:400;
+  font-size:20px;line-height:1.38;color:var(--txt);letter-spacing:-.008em}
+.au-quote.big blockquote{font-size:26px}
+.au-quote figcaption{margin-top:13px;font-size:11.6px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--txt-3)}
+
+.au-inds{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:11px}
+.au-ind{display:flex;gap:13px;align-items:flex-start;text-decoration:none;border:1px solid var(--line);
+  background:var(--surface);border-radius:13px;padding:15px 16px;
+  transition:border-color .2s ease,transform .26s var(--ease-out),background-color .2s ease}
+.au-ind .ik{font-size:21px;line-height:1;flex-shrink:0}
+.au-ind .ib{min-width:0;flex:1}
+.au-ind .it{font-size:14.4px;font-weight:650;color:var(--txt);line-height:1.32;margin-bottom:3px}
+.au-ind .im{font-size:12.2px;color:var(--txt-3);margin-bottom:6px}
+.au-ind .id2{font-size:13px;line-height:1.55;color:var(--txt-2)}
+.au-ind .ik2{display:inline-block;margin-top:9px;font-size:9.6px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--txt-3);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+.au-ind .iar{color:var(--txt-3);font-size:13px;flex-shrink:0}
+@media(hover:hover) and (pointer:fine){a.au-ind:hover{border-color:var(--line-2);transform:translateY(-2px)}}
+
+.au-gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+.au-gi{margin:0;border:1px solid var(--line);background:var(--surface);border-radius:13px;overflow:hidden}
+.au-gi img{width:100%;display:block}
+.au-gi figcaption{padding:10px 13px;font-size:12.2px;line-height:1.5;color:var(--txt-2)}
+.au-gi figcaption .cr{display:block;font-size:10.6px;color:var(--txt-3);margin-top:3px}
+
+.au-glo{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:11px}
+.au-glo .gi{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 16px}
+.au-glo .gi>b{display:block;font-size:14px;color:var(--cc);margin-bottom:5px;font-weight:650}
+.au-glo .gi .rt{font-size:13.4px}
+
+.au-qs{display:grid;gap:8px}
+.au-q{border:1px solid var(--line);background:var(--surface);border-radius:12px;overflow:hidden}
+.au-q summary{cursor:pointer;padding:14px 16px;font-size:14.2px;font-weight:600;color:var(--txt);
+  list-style:none;display:flex;gap:10px;align-items:flex-start;
+  transition:background-color .18s ease}
+.au-q summary::-webkit-details-marker{display:none}
+.au-q summary::before{content:"?";flex-shrink:0;width:19px;height:19px;border-radius:6px;font-size:11px;
+  display:grid;place-items:center;background:color-mix(in srgb,var(--cc) 16%,transparent);color:var(--cc);font-weight:700;margin-top:1px}
+.au-q summary:hover{background:var(--surface-2)}
+.au-q[open] summary{border-bottom:1px solid var(--line)}
+.au-q>.rt{padding:14px 16px 16px}
+
+.au-fontes{margin:0;padding-left:20px;display:grid;gap:8px;font-size:13.4px;color:var(--txt-2)}
+.au-fontes li::marker{color:var(--txt-3);font-family:"JetBrains Mono",monospace;font-size:11px}
+.au-fontes a{color:var(--txt);text-decoration:none;border-bottom:1px solid var(--line-2)}
+.au-fontes a:hover{color:var(--cc);border-color:var(--cc)}
+.au-fontes .nt{display:block;font-size:11.8px;color:var(--txt-3);margin-top:2px}
+
+.au-foot{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+.au-pn{display:block;text-decoration:none;border:1px solid var(--line);background:var(--surface);
+  border-radius:13px;padding:14px 16px;min-height:64px;
+  transition:border-color .2s ease,transform .26s var(--ease-out)}
+.au-pn.nx{text-align:right}
+.au-pn.ghost{background:transparent;border-color:transparent}
+.au-pn small{display:block;font-size:10.4px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--txt-3);margin-bottom:5px}
+.au-pn b{font-size:14px;font-weight:600;color:var(--txt);line-height:1.34}
+@media(hover:hover) and (pointer:fine){a.au-pn:hover{border-color:var(--line-2);transform:translateY(-2px)}}
+.au-end{text-align:center;font-size:11.4px;color:var(--txt-3);margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+
+.au-open{display:inline-flex;align-items:center;gap:8px;text-decoration:none;margin-top:11px;
+  font-size:12.6px;font-weight:650;color:var(--txt);background:var(--surface-2);
+  border:1px solid color-mix(in srgb,var(--cc) 32%,var(--line));border-radius:10px;padding:8px 13px;
+  transition:background-color .2s ease,border-color .2s ease,transform .24s var(--ease-out)}
+.au-open .ar{transition:transform .24s var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.au-open:hover{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 12%,var(--surface-2))}
+  .au-open:hover .ar{transform:translateX(3px)}}
+.au-open:active{transform:scale(.97)}
+
+@media(max-width:760px){
+  .au-tl::before{left:46px}
+  .au-tli{grid-template-columns:46px 1fr;gap:16px}
+  .au-tli .yr::after{right:-20.5px}
+  .au-foot{grid-template-columns:1fr}
+  .au-nav{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;border:0;margin-bottom:24px}
+  .au-tema{padding:18px}
+  .au-quote.big blockquote{font-size:21px}
+}
+@media print{
+  header.top,.au-nav,.au-print,.au-prog,.au-foot,#toTop,.fab,footer{display:none!important}
+  body{background:#fff;color:#111}
+  .au-sec{break-inside:avoid}
+}
+
 </style>
 </head>
 <body>
@@ -970,8 +1225,8 @@ html[data-theme="light"] .themebtn .sun{display:none}
     "title": "Jornalismo",
     "titleAccent": "FAM 26/2",
     "eyebrow": "Hub jornalismo",
-    "intro": "Este hub reúne conteúdos e recursos essenciais de apoio aos estudantes do <strong>3º e 4º semestre de Jornalismo</strong> da <a href=\"https://www.vemprafam.com.br\" target=\"_blank\" rel=\"noopener\">FAM</a>. Utilize-o como sua fonte principal de consulta sempre que necessário.",
-    "updated": "Atualizado na sexta-feira, 21 de agosto de 2026, às 17h38.",
+    "intro": "Este hub reúne conteúdos e recursos essenciais de apoio aos estudantes do <strong>3º e 4º semestre de Jornalismo</strong> da <a href=\"https://www.vemprafam.com.br\" target=\"_blank\" rel=\"noopener noreferrer\">FAM</a>. Utilize-o como sua fonte principal de consulta sempre que necessário.",
+    "updated": "Atualizado na sábado, 22 de agosto de 2026, às 18h26.",
     "semStart": "2026-08-10",
     "semEnd": "2026-12-23",
     "room": "4º andar",
@@ -1195,7 +1450,19 @@ html[data-theme="light"] .themebtn .sun{display:none}
           "id": "f7gmoh8u33",
           "date": "2026-08-19",
           "title": "Aula 1",
-          "notes": ""
+          "notes": "",
+          "resumo": {
+            "on": true,
+            "eyebrow": "",
+            "dek": "",
+            "aula": "",
+            "prof": "",
+            "dur": "",
+            "cover": "",
+            "coverCap": "",
+            "stats": [],
+            "blocks": []
+          }
         }
       ],
       "links": [],
@@ -1220,7 +1487,19 @@ html[data-theme="light"] .themebtn .sun{display:none}
           "id": "f4tltvymzw",
           "date": "2026-08-21",
           "title": "Aula 1",
-          "notes": "- Aula sobre pesquisa\n- Criação dos grupos\n- A1: Escolha de temas e início do trabalho"
+          "notes": "- Aula sobre pesquisa\n- Criação dos grupos\n- A1: Escolha de temas e início do trabalho",
+          "resumo": {
+            "on": true,
+            "eyebrow": "",
+            "dek": "",
+            "aula": "",
+            "prof": "",
+            "dur": "",
+            "cover": "",
+            "coverCap": "",
+            "stats": [],
+            "blocks": []
+          }
         }
       ],
       "links": [],
@@ -1349,10 +1628,845 @@ html[data-theme="light"] .themebtn .sun{display:none}
       "tasks": [],
       "feed": [
         {
+          "id": "fzldt3c6g0",
+          "date": "2026-08-22",
+          "title": "História das Mídias",
+          "notes": "",
+          "resumo": {
+            "on": true,
+            "eyebrow": "Curso de Jornalismo",
+            "dek": "<p>Da ARPANET ao metaverso: como a Guerra Fria, a Xerox, o Google e um vírus mudaram a forma como o mundo se comunica — reconstruído a partir da aula, com contexto, correções e fontes para aprofundar.</p>",
+            "aula": "",
+            "prof": "",
+            "dur": "",
+            "cover": "",
+            "coverCap": "",
+            "stats": [
+              {
+                "k": "PERÍODO",
+                "v": "1958 — 2024"
+              },
+              {
+                "k": "TEMAS",
+                "v": "19 aprofundados"
+              },
+              {
+                "k": "FONTES",
+                "v": "30+ referências"
+              }
+            ],
+            "blocks": [
+              {
+                "id": "bxnznxvxg1",
+                "type": "timeline",
+                "on": true,
+                "title": "Linha do tempo",
+                "intro": "Do projeto militar que originou a internet até os debates mais recentes sobre inteligência artificial e metaverso. Clique em qualquer marco para pular direto para o tema completo, com contexto e fontes.",
+                "items": [
+                  {
+                    "id": "tls52llwxfy",
+                    "year": "1958",
+                    "era": "Guerra Fria & Origens",
+                    "title": "Precursores dos videogames",
+                    "desc": "<p>As primeiras partidas eletrônicas entre dois jogadores.</p>",
+                    "color": ""
+                  },
+                  {
+                    "id": "tlaywo8qxfy",
+                    "year": "1962",
+                    "era": "Guerra Fria & Origens",
+                    "title": "ARPANET e a Guerra Fria",
+                    "desc": "<p>A rede militar que originou a internet.</p>",
+                    "color": ""
+                  },
+                  {
+                    "id": "tlexh83exfy",
+                    "year": "1983/84",
+                    "era": "Guerra Fria & Origens",
+                    "title": "Macintosh e a Xerox",
+                    "desc": "<p>A interface gráfica chega aos computadores pessoais.</p>",
+                    "color": ""
+                  },
+                  {
+                    "id": "tl36gbe1xfy",
+                    "year": "1988",
+                    "era": "Guerra Fria & Origens",
+                    "title": "\"Comunidades virtuais\"",
+                    "desc": "<p>IRC, ICQ e o termo que antecede as redes sociais.</p>",
+                    "color": ""
+                  },
+                  {
+                    "id": "tlxmq2fxxfy",
+                    "year": "1989",
+                    "era": "Guerra Fria & Origens",
+                    "title": "Nasce a World Wide Web",
+                    "desc": "<p>Tim Berners-Lee une texto, imagem e som numa interface.</p>",
+                    "color": ""
+                  },
+                  {
+                    "id": "tl9vwq17xfy",
+                    "year": "1994/95",
+                    "era": "Brasil & Web Comercial",
+                    "title": "Internet comercial no Brasil",
+                    "desc": "<p>FAPESP, CGI.br e os CDs gratuitos do UOL.</p>",
+                    "color": ""
+                  },
+                  {
+                    "id": "tlux1vh8xfy",
+                    "year": "1995",
+                    "era": "Brasil & Web Comercial",
+                    "title": "Windows 95",
+                    "desc": "<p>O PC entra na casa das famílias brasileiras.</p>",
+                    "color": ""
+                  },
+                  {
+                    "id": "tlnqomkixfy",
+                    "year": "1997/98",
+                    "era": "Brasil & Web Comercial",
+                    "title": "Google revoluciona a busca",
+                    "desc": "<p>Do cadastro manual à indexação automática.</p>",
+                    "color": ""
+                  },
+                  {
+                    "id": "tlao7etfxfy",
+                    "year": "2004",
+                    "era": "Redes Sociais & Mobile",
+                    "title": "Facebook e Orkut",
+                    "desc": "<p>O conceito de perfil e conexão social em massa.</p>",
+                    "color": ""
+                  },
+                  {
+                    "id": "tlwctx1ixfy",
+                    "year": "2007/08",
+                    "era": "Redes Sociais & Mobile",
+                    "title": "iPhone, App Store e iTunes",
+                    "desc": "<p>O smartphone e a economia das lojas de apps.</p>",
+                    "color": ""
+                  },
+                  {
+                    "id": "tlscyg8wxfy",
+                    "year": "2020/21",
+                    "era": "Pandemia, Streaming & Metaverso",
+                    "title": "Lives e o metaverso",
+                    "desc": "<p>Alok, Travis Scott e o rebranding do Facebook.</p>",
+                    "color": ""
+                  },
+                  {
+                    "id": "tlijv4boxfy",
+                    "year": "2024",
+                    "era": "Pandemia, Streaming & Metaverso",
+                    "title": "Marco Legal dos Games",
+                    "desc": "<p>O Brasil regulamenta a indústria de jogos.</p>",
+                    "color": ""
+                  }
+                ]
+              },
+              {
+                "id": "bndlou4xg1",
+                "type": "temas",
+                "on": true,
+                "title": "Temas em profundidade",
+                "intro": "Cada marco da aula, com mais contexto, correções factuais quando necessário e fontes para continuar a leitura.",
+                "items": [
+                  {
+                    "id": "tmasijflxfy",
+                    "eyebrow": "Guerra Fria & Origens · 1958",
+                    "title": "Precursores dos videogames",
+                    "html": "<p>A aula situa em 1958 os primeiros experimentos de jogos eletrônicos — partidas simples entre dois jogadores, décadas antes da explosão comercial dos videogames nos anos 1980. O exemplo mais citado pela historiografia da área é o \"Tennis for Two\", criado pelo físico William Higinbotham em um laboratório de pesquisa nuclear nos EUA, considerado por muitos historiadores um dos primeiros jogos eletrônicos interativos já feitos, ainda que não tenha sido comercializado.</p><p>O ponto central do argumento da aula não é a data exata, mas a ideia de que a indústria dos games não nasceu com o Atari ou com o Nintendo: ela é resultado de décadas de experimentação em laboratórios de física e computação, muito antes de virar produto de consumo em massa.</p>",
+                    "note": "",
+                    "img": "",
+                    "imgCap": "",
+                    "refs": [
+                      {
+                        "label": "Tennis for Two — Wikipedia",
+                        "url": "https://en.wikipedia.org/wiki/Tennis_for_Two"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tmaxhwc4xfy",
+                    "eyebrow": "Guerra Fria & Origens · 1962",
+                    "title": "ARPANET e a Guerra Fria",
+                    "html": "<p>A internet nasceu como resposta militar da Guerra Fria. Depois do choque causado pelo lançamento do satélite soviético Sputnik em 1957, os Estados Unidos criaram a ARPA (Advanced Research Projects Agency) em 1958 para não ficar para trás na corrida tecnológica. O objetivo da futura ARPANET era distribuir informações estratégicas entre vários pontos do país, de forma que um ataque a um único ponto não destruísse toda a comunicação — o mesmo princípio, guardadas as proporções, dos backups em nuvem de hoje.</p><p>Em 1962, J.C.R. Licklider, do MIT, já descrevia a ideia de uma \"rede intergaláctica de computadores\" — a semente conceitual do projeto. Mas a ARPANET só entrou de fato em operação em 29 de outubro de 1969, quando pesquisadores conectaram computadores da UCLA e do Stanford Research Institute e enviaram a primeira mensagem da história da rede.</p>",
+                    "note": "<p>Nota: a aula situa a criação da ARPANET em 1962. O consenso histórico é que esse foi o ano da proposta conceitual de Licklider — a rede em si só entrou em operação em 1969, conectando quatro universidades americanas.</p>",
+                    "img": "",
+                    "imgCap": "",
+                    "refs": [
+                      {
+                        "label": "História da Internet — Wikipédia",
+                        "url": "https://pt.wikipedia.org/wiki/Hist%C3%B3ria_da_Internet"
+                      },
+                      {
+                        "label": "The internet is born — Pesquisa FAPESP",
+                        "url": "https://revistapesquisa.fapesp.br/en/the-internet-is-born/"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tm7q9nghxfz",
+                    "eyebrow": "Guerra Fria & Origens · 1983/84",
+                    "title": "Macintosh e o \"roubo\" da Xerox",
+                    "html": "<p>Em janeiro de 1984, a Apple lançou o Macintosh com uma interface gráfica \"amigável\" — ícones, janelas, pastas, lixeira — que se tornou a base do que hoje chamamos de UX. A origem dessa interface, porém, não é da Apple: em 1979, Steve Jobs visitou o laboratório Xerox PARC, em Palo Alto, e viu ali o Xerox Alto, computador que já usava mouse, janelas e ícones havia anos, sem que a própria Xerox soubesse o que fazer com aquilo comercialmente.</p><p>O próprio Jobs usou a expressão \"bons artistas copiam, grandes artistas roubam\" para descrever o episódio. A rivalidade não parou aí: a Microsoft, que desenvolvia softwares para o Macintosh, lançou o Windows em 1985 usando conceitos semelhantes — o que gerou anos de disputas judiciais entre Apple e Microsoft sobre quem \"copiou\" o quê da Xerox.</p>",
+                    "note": "",
+                    "img": "",
+                    "imgCap": "",
+                    "refs": [
+                      {
+                        "label": "Did Jobs steal from Xerox PARC? — Mac History",
+                        "url": "https://www.mac-history.net/apple-and-xerox-parc/"
+                      },
+                      {
+                        "label": "Macintosh — Wikipédia",
+                        "url": "https://pt.wikipedia.org/wiki/Macintosh"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tmnl4z7nxfz",
+                    "eyebrow": "Guerra Fria & Origens · 1988",
+                    "title": "\"Comunidades virtuais\" e os primeiros mensageiros",
+                    "html": "<p>O termo \"comunidades virtuais\" antecede as redes sociais como conhecemos hoje. Nessa fase, ferramentas como o IRC (Internet Relay Chat) e, mais tarde, o ICQ, permitiam conversas em tempo real entre pessoas conectadas por texto — muito antes do MSN Messenger, que se tornaria febre no Brasil nos anos 2000. No Brasil, a internet nessa época ainda era restrita a universidades e centros de pesquisa, sem qualquer uso comercial.</p><p>Antes dos discos rígidos comuns, dados eram armazenados em cartões perfurados de papel — o mesmo princípio dos antigos gabaritos de vestibular — um lembrete de como a tecnologia de armazenamento mudou radicalmente em poucas décadas.</p>",
+                    "note": "",
+                    "img": "",
+                    "imgCap": "",
+                    "refs": [
+                      {
+                        "label": "IRC — Wikipedia",
+                        "url": "https://en.wikipedia.org/wiki/Internet_Relay_Chat"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tmyxrl5axfz",
+                    "eyebrow": "Guerra Fria & Origens · 1989",
+                    "title": "Nasce a World Wide Web",
+                    "html": "<p>Em 1989, o cientista britânico Tim Berners-Lee, trabalhando no CERN (o laboratório europeu de física de partículas), propôs a World Wide Web: um sistema que permitiria unir texto, imagem, som e vídeo em uma mesma interface, navegável por links — o que hoje simplesmente chamamos de \"internet\", embora tecnicamente a web seja apenas uma camada construída sobre a rede que já existia desde os anos 1970.</p><p>É essa invenção — junto com o primeiro navegador, criado pelo próprio Berners-Lee — que torna a internet acessível para além de programadores e pesquisadores, abrindo caminho para a explosão comercial da década seguinte.</p>",
+                    "note": "",
+                    "img": "",
+                    "imgCap": "",
+                    "refs": [
+                      {
+                        "label": "Proposta original de Berners-Lee — W3.org",
+                        "url": "https://www.w3.org/History/1989/proposal.html"
+                      },
+                      {
+                        "label": "World Wide Web — Wikipédia",
+                        "url": "https://pt.wikipedia.org/wiki/World_Wide_Web"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tmd4uqxnxfz",
+                    "eyebrow": "Guerra Fria & Origens · 1965 em diante",
+                    "title": "TV brasileira: Rede Globo, censura e o controle remoto que demorou a chegar",
+                    "html": "<p>Enquanto os Estados Unidos construíam a internet, o Brasil vivia sua própria revolução de mídia: a TV. A Rede Globo foi fundada em 1965 por Roberto Marinho e obteve sua concessão pública em plena ditadura militar (1964–1985) — o que, segundo a aula, ajuda a explicar por que a emissora evitava criticar abertamente os militares no período. Durante o regime, programações, discos e músicas passavam por censura prévia do governo, e emissoras concorrentes mais antigas (como Tupi e Excelsior) tiveram sua programação prejudicada, perdendo força para a Globo.</p><p>Um detalhe curioso mencionado em aula: os militares teriam atrasado deliberadamente a chegada do controle remoto ao Brasil, para evitar o \"efeito zapping\" e manter o público fixo à programação — hábito que teria ajudado a consolidar formatos longevos como o Jornal Nacional. Essa relação entre poder político e concessões de TV é o tema central de \"Muito Além do Jardim Botânico\", de Carlos Eduardo Lins da Silva, um estudo sobre como o Jornal Nacional era recebido por trabalhadores brasileiros — o título faz alusão ao bairro do Jardim Botânico, no Rio, onde fica a sede da Globo.</p>",
+                    "note": "<p>Correção: em versões anteriores deste material, o livro \"Muito Além do Jardim Botânico\" foi atribuído a Daniel Herz. O autor correto é Carlos Eduardo Lins da Silva. Daniel Herz escreveu outra obra de referência sobre o tema, \"A História Secreta da Rede Globo\".</p>",
+                    "img": "",
+                    "imgCap": "",
+                    "refs": [
+                      {
+                        "label": "Muito Além do Jardim Botânico — Summus",
+                        "url": "https://www.gruposummus.com.br/livro/muito-alem-do-jardim-botanico/"
+                      },
+                      {
+                        "label": "Rede Globo — Wikipédia",
+                        "url": "https://pt.wikipedia.org/wiki/Rede_Globo"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tmtex3g5xfz",
+                    "eyebrow": "Brasil & Web Comercial · 1994/95",
+                    "title": "A internet comercial chega ao Brasil",
+                    "html": "<p>A internet acadêmica brasileira começou por volta de 1988, restrita a universidades federais. A internet comercial chega em 1994/95, puxada pela FAPESP (Fundação de Amparo à Pesquisa do Estado de São Paulo), responsável pelos primeiros registros de domínios .com.br — função hoje exercida pelo CGI.br (Comitê Gestor da Internet no Brasil). O UOL se consolidou distribuindo CDs de acesso gratuito, tornando-se a página inicial de navegador de milhões de brasileiros, um hábito que ajuda a explicar por que portais ligados a emissoras de TV aberta (UOL, G1, R7) ainda concentram tanto acesso hoje.</p><p>Provedores de acesso, como o antigo IG, viraram portais — reuniões de vários sites e editorias sob o mesmo domínio. Sobreviveram principalmente os portais ligados a grandes grupos de comunicação (UOL e Folha de S.Paulo) e a empresas de telecomunicação (Terra e Telefônica/Vivo).</p>",
+                    "note": "",
+                    "img": "",
+                    "imgCap": "",
+                    "refs": [
+                      {
+                        "label": "A história da internet — NIC.br",
+                        "url": "https://nic.br/noticia/na-midia/a-historia-da-internet-e-suas-tecnologias-da-guerra-fria-a-2024/"
+                      },
+                      {
+                        "label": "CGI.br — site oficial",
+                        "url": "https://www.cgi.br"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tm7fy7zxxfz",
+                    "eyebrow": "Brasil & Web Comercial · 1995",
+                    "title": "Windows 95 populariza o PC",
+                    "html": "<p>O lançamento do Windows 95 marcou a popularização definitiva do computador pessoal, com uma interface colorida, o botão \"Iniciar\" e suporte nativo à internet discada — tornando o PC um eletrodoméstico de casa de classe média, e não mais um equipamento restrito a empresas e universidades.</p>",
+                    "note": "",
+                    "img": "",
+                    "imgCap": "",
+                    "refs": [
+                      {
+                        "label": "Windows 95 — Wikipédia",
+                        "url": "https://pt.wikipedia.org/wiki/Windows_95"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tmi247cgxfz",
+                    "eyebrow": "Brasil & Web Comercial · 1997/98",
+                    "title": "Google revoluciona a busca",
+                    "html": "<p>Antes do Google, cadastrar um site em buscadores como Cadê? e AltaVista era um processo manual: o dono do site escrevia uma pequena descrição para ser indexada. O projeto que se tornaria o Google — batizado inicialmente de \"BackRub\" — começou em 1996 na Universidade de Stanford, com Larry Page e Sergey Brin, mas a empresa só foi oficialmente fundada em setembro de 1998.</p><p>A diferença central era o algoritmo PageRank, que passou a ranquear páginas por relevância de forma automática, usando robôs de indexação — o que tornou os resultados de busca muito mais precisos e, mais tarde, deu origem a todo o mercado de SEO e links patrocinados.</p>",
+                    "note": "<p>Nota: a aula situa a revolução do Google em 1997. A empresa foi oficialmente fundada em setembro de 1998, embora o projeto de busca já estivesse em desenvolvimento em Stanford desde 1996.</p>",
+                    "img": "",
+                    "imgCap": "",
+                    "refs": [
+                      {
+                        "label": "Google — Wikipédia",
+                        "url": "https://pt.wikipedia.org/wiki/Google"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tmnoxm0sxfz",
+                    "eyebrow": "Brasil & Web Comercial · Conceito",
+                    "title": "Onde jornalismo, publicidade e RP se encontram",
+                    "html": "<p>A aula recupera o contexto do pós-Segunda Guerra Mundial nos EUA — indústria fortalecida, ascensão do consumo — para explicar o nascimento do marketing moderno nos anos 1950, sintetizado nos famosos 4 Ps: Produto, Preço, Praça e Promoção (sendo que \"promoção\" aqui significa divulgação, não desconto).</p><p>A partir daí, jornalismo, publicidade e relações públicas passam a conviver dentro do mesmo ecossistema de marketing: mesmo um veículo de imprensa independente precisa de um departamento comercial para se sustentar, o que gera tensões estruturais entre informação e interesse comercial — uma tensão que atravessa toda a história das mídias contada nesta aula, do rádio patrocinado à Rede Globo e aos influenciadores digitais.</p>",
+                    "note": "",
+                    "img": "",
+                    "imgCap": "",
+                    "refs": []
+                  },
+                  {
+                    "id": "tmwcnxd8xfz",
+                    "eyebrow": "Redes Sociais & Mobile · 2004",
+                    "title": "Facebook e Orkut",
+                    "html": "<p>2004 é o ano de nascimento tanto do Facebook (criado por Mark Zuckerberg em Harvard) quanto do Orkut (criado pelo engenheiro turco Orkut Büyükkökten dentro do Google). Curiosamente, embora tenha sido praticamente ignorado nos Estados Unidos, o Orkut se tornou um fenômeno de massa no Brasil, a ponto de o país chegar a representar a maior fatia de usuários da rede no mundo — até ser descontinuado pelo Google em 2014, incapaz de competir com o Facebook.</p><p>Esse período populariza o próprio conceito de \"perfil\" online: uma página pessoal, pública, com foto, informações e uma lista de conexões — o modelo estrutural que praticamente toda rede social usaria dali em diante.</p>",
+                    "note": "",
+                    "img": "",
+                    "imgCap": "",
+                    "refs": [
+                      {
+                        "label": "Orkut — Wikipédia",
+                        "url": "https://pt.wikipedia.org/wiki/Orkut"
+                      },
+                      {
+                        "label": "Facebook — Wikipédia",
+                        "url": "https://pt.wikipedia.org/wiki/Facebook"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tmon8k9cxfz",
+                    "eyebrow": "Redes Sociais & Mobile · Conceito",
+                    "title": "Rede social x mídia social: uma distinção conceitual",
+                    "html": "<p>A aula propõe — reconhecendo que é um debate em aberto entre autores da área, sem consenso fechado — uma distinção conceitual útil para analisar plataformas digitais:</p><p><strong>Rede social:</strong> existe no ciberespaço, usa uma ferramenta digital e cria laços sociais entre pessoas com interesse em comum — como um fã-clube que interage entre si, no modelo \"muitos para muitos\". <strong>Mídia social:</strong> comunicação de um para muitos, parecida com a lógica de um canal de TV — o caso do YouTube, onde existe um \"canal\" com audiência, não exatamente um perfil de troca mútua entre iguais.</p>",
+                    "note": "",
+                    "img": "",
+                    "imgCap": "",
+                    "refs": []
+                  },
+                  {
+                    "id": "tm2lrkbwxfz",
+                    "eyebrow": "Redes Sociais & Mobile · 2007/08",
+                    "title": "iPhone, App Store e iTunes",
+                    "html": "<p>Entre 2007 e 2008, o lançamento do iPhone e a popularização do iTunes mudam a forma de consumir música — da compra de CDs inteiros para faixas avulsas, e depois para assinaturas de streaming. Um ponto de atenção: ao assinar um serviço de streaming, o usuário não é dono das músicas — se cancelar a assinatura, perde acesso a tudo, mesmo tendo pagado por anos.</p><p>Junto com o iPhone nasce a App Store, e com ela um modelo de monetização que se tornaria padrão da indústria: a divisão de receita de 70% para o desenvolvedor e 30% para a plataforma — o mesmo tipo de proporção usado por lojas como Google Play, PlayStation Store e Xbox Live.</p>",
+                    "note": "",
+                    "img": "",
+                    "imgCap": "",
+                    "refs": [
+                      {
+                        "label": "iPhone (1ª geração) — Wikipédia",
+                        "url": "https://pt.wikipedia.org/wiki/IPhone_(1%C2%AA_gera%C3%A7%C3%A3o)"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tmolk26zxfz",
+                    "eyebrow": "Pandemia, Streaming & Metaverso · 2020/21",
+                    "title": "Lives e a retomada do metaverso",
+                    "html": "<p>A pandemia de Covid-19 impulsionou o consumo de lives como formato de entretenimento e negócio. Dois exemplos citados em aula: uma live do DJ Alok transmitida simultaneamente em TV aberta, TV fechada, YouTube e dentro do jogo Free Fire; e a apresentação do rapper Travis Scott dentro do jogo Fortnite, que reuniu milhões de jogadores simultâneos ao redor do mundo — um dos eventos que mais popularizou a ideia de \"show dentro do jogo\".</p><p>Em 2021, o Facebook rebatizou sua empresa como Meta, apostando no \"metaverso\" como próxima fronteira. A aula insiste, porém, que o conceito não é novo: ambientes virtuais com avatares já existiam desde o Second Life (2003) e o Habbo Hotel (2000) — décadas antes do rebranding.</p>",
+                    "note": "",
+                    "img": "",
+                    "imgCap": "",
+                    "refs": [
+                      {
+                        "label": "Second Life — Wikipédia",
+                        "url": "https://pt.wikipedia.org/wiki/Second_Life"
+                      },
+                      {
+                        "label": "Meta Platforms — Wikipédia",
+                        "url": "https://pt.wikipedia.org/wiki/Meta_Platforms"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tmzrtgkgxg0",
+                    "eyebrow": "Pandemia, Streaming & Metaverso · 2024",
+                    "title": "Marco Legal dos Games no Brasil",
+                    "html": "<p>Em 3 de maio de 2024, foi sancionada a Lei 14.852/2024, o Marco Legal dos Jogos Eletrônicos — a primeira legislação brasileira a regular de forma ampla a fabricação, importação, comercialização, desenvolvimento e uso comercial de jogos eletrônicos no país. A lei reconhece os games como \"atividades de pesquisa, desenvolvimento e inovação tecnológica\", prevê incentivos fiscais via Lei Rouanet e Lei do Audiovisual, e estabelece regras de proteção a crianças e adolescentes, incluindo restrições a microtransações.</p><p>O Brasil é hoje o maior mercado de games da América Latina, com mais de 80 milhões de jogadores — mas o setor, que existe no país desde os anos 1980, levou décadas para ganhar uma regulamentação própria.</p>",
+                    "note": "",
+                    "img": "",
+                    "imgCap": "",
+                    "refs": [
+                      {
+                        "label": "Lei nº 14.852/2024 — Planalto",
+                        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14852.htm"
+                      },
+                      {
+                        "label": "Câmara dos Deputados — matéria",
+                        "url": "https://www.camara.leg.br/noticias/1058707-entra-em-vigor-marco-legal-da-industria-de-jogos-eletronicos/"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "bapi3qxxg1",
+                "type": "casos",
+                "on": true,
+                "title": "Casos práticos",
+                "intro": "Quatro histórias reais usadas em aula para ilustrar por que apuração, checagem de fontes e responsabilidade editorial são centrais na comunicação digital.",
+                "items": [
+                  {
+                    "id": "csk4anhcxg0",
+                    "title": "A \"menina do Vale do Silício\"",
+                    "html": "<p>Uma autora brasileira construiu carreira como comentarista de tecnologia afirmando ter formações e uma passagem de destaque pelo Vale do Silício, incluindo a fundação de uma carteira digital.</p><p>Um jornalista investigou o currículo divulgado por ela e descobriu que boa parte das credenciais não se sustentava — ela teria sido estagiária por poucos meses em uma das empresas citadas, não fundadora. O caso é usado como alerta sobre checar credenciais antes de reproduzi-las.</p>",
+                    "refs": []
+                  },
+                  {
+                    "id": "cso958cmxg0",
+                    "title": "A campanha da Xuxa pelo SESI",
+                    "html": "<p>Uma campanha publicitária usando a imagem da Xuxa não engajava como esperado. Ao analisar as redes sociais da campanha, a professora percebeu um erro básico: o símbolo era um abraço, mas nas fotos a marca da campanha (uma borboleta) tinha sido tampada pelos próprios participantes ao se abraçarem.</p><p>Um erro de execução simples que ninguém havia percebido antes de publicar — e que comprometeu todo o resultado da ação.</p>",
+                    "refs": []
+                  },
+                  {
+                    "id": "cs7ubu8rxg0",
+                    "title": "\"Nosso negócio é papel\" — Editora Abril",
+                    "html": "<p>Por volta de 2010, durante uma reunião na Editora Abril, uma gerente de marketing digital questionou por que a versão em tablet de uma revista custava mais caro que a impressa, já que a digital tem custo de distribuição praticamente nulo em escala. A resposta de um executivo foi: \"Nosso negócio é papel.\"</p><p>Anos depois, a editora entrou com pedido de recuperação judicial — um exemplo de como a resistência à transformação digital pode custar caro.</p>",
+                    "refs": []
+                  },
+                  {
+                    "id": "cssgsikzxg0",
+                    "title": "Fortnite x Apple — a guerra das lojas de apps",
+                    "html": "<p>Em agosto de 2020, a Epic Games passou a cobrar diretamente dos jogadores por itens do Fortnite, driblando a taxa de 30% da App Store. Apple e Google retiraram o jogo das lojas. A Epic processou as duas empresas por monopólio, dando início a uma batalha judicial que durou anos e custou mais de US$ 1 bilhão à desenvolvedora, entre custos jurídicos e receita perdida.</p><p>Em 2025, decisões judiciais favoráveis à Epic forçaram a Apple a permitir sistemas de pagamento alternativos, e a própria Epic Games Store passou a chegar a mais países, incluindo o iPhone no Brasil, em 2026.</p>",
+                    "refs": [
+                      {
+                        "label": "Epic Games v. Apple — Wikipedia",
+                        "url": "https://en.wikipedia.org/wiki/Epic_Games_v._Apple"
+                      },
+                      {
+                        "label": "A batalha de US$1 bi — Exame",
+                        "url": "https://exame.com/negocios/epic-games-apple-disputa-judicial-fortnite-app-store-1-bilhao-processo/"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "bvivj2oxg1",
+                "type": "citacoes",
+                "on": true,
+                "title": "Citações",
+                "intro": "As frases que mais marcaram a aula — de previsões erradas da história da tecnologia a lições sobre apuração.",
+                "items": [
+                  {
+                    "id": "qcm3559xg0",
+                    "text": "A internet não são computadores conectados. A internet são pessoas conectadas através de computadores.",
+                    "attr": "Manuel Castells, citado em aula",
+                    "big": true
+                  },
+                  {
+                    "id": "qw4at7rxg0",
+                    "text": "No mundo não haverão mais do que cinco computadores.",
+                    "attr": "Atribuída ao então presidente da IBM",
+                    "big": false
+                  },
+                  {
+                    "id": "qkl8ourxg0",
+                    "text": "Nosso negócio é papel.",
+                    "attr": "Executivo da Editora Abril, 2010 — três anos antes de a empresa quebrar",
+                    "big": false
+                  },
+                  {
+                    "id": "qtp579dxg0",
+                    "text": "Vocês vão ser curadores de conteúdo, de informação, filtro — o fator humano é muito importante.",
+                    "attr": "Sobre o papel do jornalista na era da IA",
+                    "big": false
+                  },
+                  {
+                    "id": "q2prpp9xg0",
+                    "text": "Isso aqui é um museu de grandes novidades: um monte de coisa antiga que só ganhou uma nova embalagem.",
+                    "attr": "Sobre IA, metaverso e outras \"novidades\"",
+                    "big": false
+                  },
+                  {
+                    "id": "q25umtixg0",
+                    "text": "Não tenham preguiça de procurar. Vocês estão sendo responsáveis pelas vidas das outras pessoas.",
+                    "attr": "Sobre apuração e responsabilidade",
+                    "big": false
+                  }
+                ]
+              },
+              {
+                "id": "bu9ryusxg1",
+                "type": "indicacoes",
+                "on": true,
+                "title": "Indicações",
+                "intro": "Livros e filmes citados em aula — com link direto para saber mais sobre cada um.",
+                "items": [
+                  {
+                    "id": "inwtqs02xg0",
+                    "kind": "livro",
+                    "title": "Muito Além do Jardim Botânico",
+                    "meta": "Carlos Eduardo Lins da Silva",
+                    "desc": "Estudo sobre a audiência do Jornal Nacional entre trabalhadores brasileiros — referência sobre o poder da Rede Globo na época da ditadura.",
+                    "url": "https://www.gruposummus.com.br/livro/muito-alem-do-jardim-botanico/"
+                  },
+                  {
+                    "id": "inpqxm0cxg0",
+                    "kind": "livro",
+                    "title": "A Cultura da Interface",
+                    "meta": "Steven Johnson · no original, Interface Culture (1997)",
+                    "desc": "Explica a origem do design de interface gráfica, do mouse e da metáfora da \"área de trabalho\" que usamos até hoje.",
+                    "url": "https://openlibrary.org/books/OL671603M/Interface_culture"
+                  },
+                  {
+                    "id": "inqglagdxg0",
+                    "kind": "livro",
+                    "title": "A Galáxia da Internet",
+                    "meta": "Manuel Castells (2001)",
+                    "desc": "Referência central para pensar a internet como fenômeno social — a origem da frase \"pessoas conectadas através de computadores\".",
+                    "url": "https://www.companhiadasletras.com.br/livro/9788571107403/a-galaxia-da-internet"
+                  },
+                  {
+                    "id": "in4ncqa4xg0",
+                    "kind": "livro",
+                    "title": "A História Secreta da Rede Globo",
+                    "meta": "Daniel Herz",
+                    "desc": "Leitura complementar sobre a relação entre a Rede Globo e o regime militar brasileiro — não citado diretamente em aula, mas do mesmo universo temático.",
+                    "url": ""
+                  },
+                  {
+                    "id": "iniopf38xg0",
+                    "kind": "filme",
+                    "title": "Piratas do Vale do Silício",
+                    "meta": "1999",
+                    "desc": "Traça um paralelo entre as trajetórias de Steve Jobs e Bill Gates e a rivalidade Apple x Microsoft — inclusive a visita à Xerox PARC.",
+                    "url": "https://pt.wikipedia.org/wiki/Piratas_do_Vale_do_Sil%C3%ADcio"
+                  },
+                  {
+                    "id": "in3yqakexg0",
+                    "kind": "filme",
+                    "title": "Jobs",
+                    "meta": "Biografia cinematográfica (2013)",
+                    "desc": "Complementa a leitura sobre a Apple e a criação do Macintosh, citada como referência em aula.",
+                    "url": "https://pt.wikipedia.org/wiki/Jobs_(filme)"
+                  }
+                ]
+              },
+              {
+                "id": "bt5f6h6xg1",
+                "type": "texto",
+                "on": true,
+                "title": "Também vale conhecer",
+                "intro": "",
+                "html": "<p>ARPA / ARPANET (agência e rede militar americana que originou a internet) · FAPESP (pioneira no registro de domínios .com.br) · CGI.br (Comitê Gestor da Internet no Brasil, hoje responsável pelos registros de domínio).</p>"
+              },
+              {
+                "id": "bgzg03xxg1",
+                "type": "fontes",
+                "on": true,
+                "title": "Fontes e referências",
+                "intro": "",
+                "items": [
+                  {
+                    "id": "fhlk6dpxg0",
+                    "label": "Tennis for Two — Wikipedia",
+                    "url": "https://en.wikipedia.org/wiki/Tennis_for_Two",
+                    "note": ""
+                  },
+                  {
+                    "id": "fsrj4x5xg0",
+                    "label": "História da Internet — Wikipédia",
+                    "url": "https://pt.wikipedia.org/wiki/Hist%C3%B3ria_da_Internet",
+                    "note": ""
+                  },
+                  {
+                    "id": "fvkbu3xxg0",
+                    "label": "The internet is born — Pesquisa FAPESP",
+                    "url": "https://revistapesquisa.fapesp.br/en/the-internet-is-born/",
+                    "note": ""
+                  },
+                  {
+                    "id": "fazmrevxg0",
+                    "label": "Did Jobs steal from Xerox PARC? — Mac History",
+                    "url": "https://www.mac-history.net/apple-and-xerox-parc/",
+                    "note": ""
+                  },
+                  {
+                    "id": "f0l0quyxg0",
+                    "label": "Macintosh — Wikipédia",
+                    "url": "https://pt.wikipedia.org/wiki/Macintosh",
+                    "note": ""
+                  },
+                  {
+                    "id": "f4fartixg0",
+                    "label": "IRC — Wikipedia",
+                    "url": "https://en.wikipedia.org/wiki/Internet_Relay_Chat",
+                    "note": ""
+                  },
+                  {
+                    "id": "fowfu8qxg0",
+                    "label": "Proposta original de Berners-Lee — W3.org",
+                    "url": "https://www.w3.org/History/1989/proposal.html",
+                    "note": ""
+                  },
+                  {
+                    "id": "f80nathxg0",
+                    "label": "World Wide Web — Wikipédia",
+                    "url": "https://pt.wikipedia.org/wiki/World_Wide_Web",
+                    "note": ""
+                  },
+                  {
+                    "id": "f0qqgl8xg0",
+                    "label": "Muito Além do Jardim Botânico — Summus",
+                    "url": "https://www.gruposummus.com.br/livro/muito-alem-do-jardim-botanico/",
+                    "note": ""
+                  },
+                  {
+                    "id": "fc0juv6xg0",
+                    "label": "Rede Globo — Wikipédia",
+                    "url": "https://pt.wikipedia.org/wiki/Rede_Globo",
+                    "note": ""
+                  },
+                  {
+                    "id": "fo5qv5zxg0",
+                    "label": "A história da internet — NIC.br",
+                    "url": "https://nic.br/noticia/na-midia/a-historia-da-internet-e-suas-tecnologias-da-guerra-fria-a-2024/",
+                    "note": ""
+                  },
+                  {
+                    "id": "fb5a6u6xg0",
+                    "label": "CGI.br — site oficial",
+                    "url": "https://www.cgi.br",
+                    "note": ""
+                  },
+                  {
+                    "id": "fcg3kpfxg0",
+                    "label": "Windows 95 — Wikipédia",
+                    "url": "https://pt.wikipedia.org/wiki/Windows_95",
+                    "note": ""
+                  },
+                  {
+                    "id": "ff7fkuyxg0",
+                    "label": "Google — Wikipédia",
+                    "url": "https://pt.wikipedia.org/wiki/Google",
+                    "note": ""
+                  },
+                  {
+                    "id": "f40et2hxg0",
+                    "label": "Orkut — Wikipédia",
+                    "url": "https://pt.wikipedia.org/wiki/Orkut",
+                    "note": ""
+                  },
+                  {
+                    "id": "f4g5ksrxg1",
+                    "label": "Facebook — Wikipédia",
+                    "url": "https://pt.wikipedia.org/wiki/Facebook",
+                    "note": ""
+                  },
+                  {
+                    "id": "fv4l2eaxg1",
+                    "label": "iPhone (1ª geração) — Wikipédia",
+                    "url": "https://pt.wikipedia.org/wiki/IPhone_(1%C2%AA_gera%C3%A7%C3%A3o)",
+                    "note": ""
+                  },
+                  {
+                    "id": "f0vghocxg1",
+                    "label": "Second Life — Wikipédia",
+                    "url": "https://pt.wikipedia.org/wiki/Second_Life",
+                    "note": ""
+                  },
+                  {
+                    "id": "f6ss4pxxg1",
+                    "label": "Meta Platforms — Wikipédia",
+                    "url": "https://pt.wikipedia.org/wiki/Meta_Platforms",
+                    "note": ""
+                  },
+                  {
+                    "id": "fkh207cxg1",
+                    "label": "Lei nº 14.852/2024 — Planalto",
+                    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14852.htm",
+                    "note": ""
+                  },
+                  {
+                    "id": "ff7s3ykxg1",
+                    "label": "Câmara dos Deputados — matéria",
+                    "url": "https://www.camara.leg.br/noticias/1058707-entra-em-vigor-marco-legal-da-industria-de-jogos-eletronicos/",
+                    "note": ""
+                  },
+                  {
+                    "id": "fqp9797xg1",
+                    "label": "Epic Games v. Apple — Wikipedia",
+                    "url": "https://en.wikipedia.org/wiki/Epic_Games_v._Apple",
+                    "note": ""
+                  },
+                  {
+                    "id": "fjzwe3wxg1",
+                    "label": "A batalha de US$1 bi — Exame",
+                    "url": "https://exame.com/negocios/epic-games-apple-disputa-judicial-fortnite-app-store-1-bilhao-processo/",
+                    "note": ""
+                  },
+                  {
+                    "id": "fv8wpvvxg1",
+                    "label": "Ver na Open Library",
+                    "url": "https://openlibrary.org/books/OL671603M/Interface_culture",
+                    "note": ""
+                  },
+                  {
+                    "id": "fhtntjtxg1",
+                    "label": "Ver na Companhia das Letras",
+                    "url": "https://www.companhiadasletras.com.br/livro/9788571107403/a-galaxia-da-internet",
+                    "note": ""
+                  },
+                  {
+                    "id": "fr5bm2wxg1",
+                    "label": "Ver na Wikipédia",
+                    "url": "https://pt.wikipedia.org/wiki/Piratas_do_Vale_do_Sil%C3%ADcio",
+                    "note": ""
+                  },
+                  {
+                    "id": "f6lwe6axg1",
+                    "label": "Ver na Wikipédia",
+                    "url": "https://pt.wikipedia.org/wiki/Jobs_(filme)",
+                    "note": ""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "id": "ffrpnddop3",
           "date": "2026-08-19",
           "title": "Apresentação da diciplina",
-          "notes": "Apresentação da diciplina"
+          "notes": "Apresentação da diciplina",
+          "resumo": {
+            "on": true,
+            "eyebrow": "",
+            "dek": "",
+            "aula": "",
+            "prof": "",
+            "dur": "",
+            "cover": "",
+            "coverCap": "",
+            "stats": [],
+            "blocks": [
+              {
+                "id": "bddv7dl00p",
+                "type": "resumo",
+                "on": true,
+                "title": "Em resumo",
+                "intro": "",
+                "html": ""
+              },
+              {
+                "id": "b1tc95i00p",
+                "type": "timeline",
+                "on": true,
+                "title": "Linha do tempo",
+                "intro": "",
+                "items": [
+                  {
+                    "id": "ilatj3s00p",
+                    "year": "",
+                    "title": "",
+                    "desc": "",
+                    "era": "",
+                    "color": ""
+                  }
+                ]
+              },
+              {
+                "id": "b9b1epx00p",
+                "type": "temas",
+                "on": true,
+                "title": "Temas em profundidade",
+                "intro": "",
+                "items": [
+                  {
+                    "id": "i2jr7m200p",
+                    "eyebrow": "",
+                    "title": "",
+                    "html": "",
+                    "note": "",
+                    "img": "",
+                    "imgCap": "",
+                    "refs": []
+                  }
+                ]
+              },
+              {
+                "id": "bs2ij2u00p",
+                "type": "casos",
+                "on": true,
+                "title": "Casos práticos",
+                "intro": "",
+                "items": [
+                  {
+                    "id": "iai6drz00p",
+                    "title": "",
+                    "html": "",
+                    "refs": []
+                  }
+                ]
+              },
+              {
+                "id": "boawnem00p",
+                "type": "citacoes",
+                "on": true,
+                "title": "Citações",
+                "intro": "",
+                "items": [
+                  {
+                    "id": "ifkd33v00p",
+                    "text": "",
+                    "attr": "",
+                    "big": false
+                  }
+                ]
+              },
+              {
+                "id": "bhuxxf100p",
+                "type": "indicacoes",
+                "on": true,
+                "title": "Indicações",
+                "intro": "",
+                "items": [
+                  {
+                    "id": "i12q2zq00p",
+                    "kind": "livro",
+                    "title": "",
+                    "meta": "",
+                    "desc": "",
+                    "url": ""
+                  }
+                ]
+              },
+              {
+                "id": "bf5w7zi00p",
+                "type": "fontes",
+                "on": true,
+                "title": "Fontes",
+                "intro": "",
+                "items": [
+                  {
+                    "id": "ibvifkx00p",
+                    "label": "",
+                    "url": "",
+                    "note": ""
+                  }
+                ]
+              }
+            ]
+          }
         }
       ],
       "links": [],
@@ -2078,14 +3192,27 @@ html[data-theme="light"] .themebtn .sun{display:none}
       "changes": [
         "Produção e Edição de Mídias Audiovisuais · Reportagem em Grupo: Grupo adicionado — \"Grupo 1\""
       ]
+    },
+    {
+      "id": "lqb3ihbca7",
+      "at": "2026-08-22T18:26",
+      "title": "5 alterações",
+      "text": "",
+      "changes": [
+        "Aviso \"GRUPOS • JORN (27) — Queremos com…\": título, texto alterados",
+        "Plataformas Digitais: Aula adicionada — \"História das Mídias\"",
+        "Plataformas Digitais · Resumo da aula \"História das Mídias\": criado (7 blocos)",
+        "Plataformas Digitais · Resumo da aula \"Apresentação da diciplina\": criado (7 blocos)",
+        "Página: texto de apresentação alterado"
+      ]
     }
   ],
   "notices": [
     {
       "id": "npboym3h02",
       "at": "2026-08-21T16:16",
-      "title": "Votação para decidir o tamanho dos grupos do A1 de Produção e Edição de Mídias Audiovisuais",
-      "text": "Hoje as após a aula em nosso grupo de Whatsapp",
+      "title": "GRUPOS • JORN (27) — Queremos com…",
+      "text": "<h2><ul><li><span style=\"font-size:14.5px;font-family:Inter, sans-serif;font-weight:normal\">4 Int. (3 grupos de 4 + 3 grupos de 5)</span></li><li><span style=\"font-size:15px;font-family:Inter, sans-serif;font-weight:normal\">5 Int. (3 grupos de 5 + 3 grupos de 4)</span></li><li><span style=\"font-size:15px;font-family:Inter, sans-serif;font-weight:normal\">6 Int.(2 grupos de 6 + 3 grupos de 5)</span></li><li><span style=\"font-size:15px;font-family:Inter, sans-serif;font-weight:normal\">7 Int. (3 grupos de 7 + 1 grupo de 6)</span></li><li><span style=\"font-size:15px;font-family:Inter, sans-serif;font-weight:normal\">9 Int.(3 grupos de 9)</span></li></ul><p></p><p style=\"text-align:center\"><b style=\"font-family:Inter, sans-serif;font-size:14.5px;background-color:rgba(95, 207, 164, 0.26)\">🗳️Votação em andamento!</b></p></h2>",
       "image": "",
       "linkLabel": "",
       "linkUrl": "",
@@ -2330,6 +3457,85 @@ var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySele
 var esc= function(t){var d=document.createElement("div");d.textContent=(t==null?"":t);return d.innerHTML;};
 var uid= function(p){return (p||"x")+Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3);};
 
+/* ================= TEXTO FORMATADO (criado no painel, exibido aqui) ================= */
+var RT_TAGS={P:1,BR:1,H1:1,H2:1,H3:1,H4:1,H5:1,H6:1,STRONG:1,B:1,EM:1,I:1,U:1,S:1,STRIKE:1,DEL:1,MARK:1,
+  UL:1,OL:1,LI:1,BLOCKQUOTE:1,PRE:1,CODE:1,A:1,SPAN:1,DIV:1,HR:1,IMG:1,FIGURE:1,FIGCAPTION:1,
+  TABLE:1,THEAD:1,TBODY:1,TR:1,TH:1,TD:1,SUB:1,SUP:1,SMALL:1,IFRAME:1,FONT:1};
+var RT_DROP={SCRIPT:1,STYLE:1,LINK:1,META:1,OBJECT:1,EMBED:1,FORM:1,INPUT:1,BUTTON:1,SELECT:1,
+  TEXTAREA:1,SVG:1,MATH:1,NOSCRIPT:1,BASE:1,TITLE:1,HEAD:1,AUDIO:1,VIDEO:1,SOURCE:1,TEMPLATE:1};
+var RT_STYLEOK=/^(color|background-color|font-size|font-family|font-weight|font-style|text-decoration|text-decoration-line|text-align|margin-left|padding-left)$/;
+var RT_CLASSOK={"rt-check":1,"rt-code":1,"rt-embed":1,"rt-cap":1,"rt-hl":1};
+var RT_EMBED=/^https:\/\/([a-z0-9-]+\.)?(youtube\.com\/embed\/|youtube-nocookie\.com\/embed\/|player\.vimeo\.com\/video\/|drive\.google\.com\/|docs\.google\.com\/|open\.spotify\.com\/embed)/i;
+function safeUrl(u){
+  u=String(u==null?"":u).trim().replace(/[\u0000-\u001F\u007F]/g,"");
+  if(/^(javascript|vbscript|file):/i.test(u)) return "";
+  if(/^data:/i.test(u)) return /^data:image\/(png|jpe?g|gif|webp|svg\+xml|avif);/i.test(u)?u:"";
+  return u;
+}
+function cleanStyle(v){
+  return String(v||"").split(";").map(function(d){
+    var i=d.indexOf(":"); if(i<0) return "";
+    var k=d.slice(0,i).trim().toLowerCase(), val=d.slice(i+1).trim();
+    if(!RT_STYLEOK.test(k)) return "";
+    if(/url\s*\(|expression|javascript:|@import|<|>/i.test(val)) return "";
+    return k+":"+val;
+  }).filter(Boolean).join(";");
+}
+function sanitize(html){
+  var doc,root;
+  try{ doc=new DOMParser().parseFromString('<div id="rt-root">'+String(html==null?"":html)+"</div>","text/html"); }
+  catch(e){ return ""; }
+  root=doc.getElementById("rt-root"); if(!root) return "";
+  (function walk(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(n){
+      if(n.nodeType===3) return;
+      if(n.nodeType!==1){ if(n.parentNode) n.parentNode.removeChild(n); return; }
+      var tag=(n.tagName||"").toUpperCase();
+      if(RT_DROP[tag]){ n.parentNode.removeChild(n); return; }
+      if(!RT_TAGS[tag]){
+        while(n.firstChild) n.parentNode.insertBefore(n.firstChild,n);
+        n.parentNode.removeChild(n); return;
+      }
+      Array.prototype.slice.call(n.attributes).forEach(function(a){
+        var an=(a.name||"").toLowerCase(), av=a.value, ok=false;
+        if(an==="style"){ var cs=cleanStyle(av); if(cs){ n.setAttribute("style",cs); ok=true; } }
+        else if(an==="class"){
+          var cl=String(av||"").split(/\s+/).filter(function(x){return RT_CLASSOK[x];}).join(" ");
+          if(cl){ n.setAttribute("class",cl); ok=true; }
+        }
+        else if(an==="data-ck"&&tag==="LI"){ n.setAttribute("data-ck",av==="1"?"1":"0"); ok=true; }
+        else if(tag==="A"&&an==="href"){ var u=safeUrl(av); if(u){ n.setAttribute("href",u); ok=true; } }
+        else if(tag==="A"&&(an==="target"||an==="rel")) ok=true;
+        else if(tag==="IMG"&&an==="src"){ var s=safeUrl(av); if(s){ n.setAttribute("src",s); ok=true; } }
+        else if(tag==="IMG"&&(an==="alt"||an==="width"||an==="height")) ok=true;
+        else if(tag==="IFRAME"&&an==="src"){ if(RT_EMBED.test(String(av||""))) ok=true; }
+        else if(tag==="IFRAME"&&(an==="allowfullscreen"||an==="loading"||an==="title")) ok=true;
+        else if((tag==="TD"||tag==="TH")&&(an==="colspan"||an==="rowspan")) ok=true;
+        else if(tag==="FONT"&&(an==="size"||an==="color"||an==="face")) ok=true;
+        if(!ok) n.removeAttribute(a.name);
+      });
+      if(tag==="IFRAME"&&!n.getAttribute("src")){ n.parentNode.removeChild(n); return; }
+      if(tag==="A"&&n.getAttribute("target")==="_blank") n.setAttribute("rel","noopener noreferrer");
+      walk(n);
+    });
+  })(root);
+  return root.innerHTML;
+}
+var RT_SNIFF=/<(\/?)(p|h[1-6]|ul|ol|li|strong|b|em|i|u|s|mark|a|br|blockquote|pre|table|div|span|hr|img|figure|iframe|code|font)\b/i;
+function isRich(s){ return RT_SNIFF.test(String(s==null?"":s)); }
+function rich(s){ s=String(s==null?"":s); return isRich(s)?sanitize(s):esc(s).replace(/\n/g,"<br>"); }
+function rtBlock(s,cls){
+  s=String(s==null?"":s).trim(); if(!s) return "";
+  return '<div class="rt'+(cls?" "+cls:"")+'">'+rich(s)+"</div>";
+}
+function plain(s){
+  var d=document.createElement("div");
+  d.innerHTML=isRich(s)?sanitize(s):esc(s);
+  return (d.textContent||"").replace(/\s+/g," ").trim();
+}
+function snip(s,n){ var t=plain(s); n=n||120; return t.length>n?t.slice(0,n-1)+"…":t; }
+
+
 var SEED = JSON.parse($("#APPDATA").textContent);
 var KEY  = "jorn-fam-hub-v3";
 var DB;
@@ -2366,6 +3572,25 @@ function migrate(o){
       if(w.vote.on===undefined) w.vote.on=!!(w.vote.formUrl||w.vote.result);
     });
     (c.tasks||[]).forEach(function(t){ if(t.theme===undefined)t.theme=""; if(t.proposal===undefined)t.proposal=""; });
+    (c.feed||[]).forEach(function(f){
+      if(!f.id) f.id="f"+Math.random().toString(36).slice(2,7);
+      var r=f.resumo; if(!r) return;
+      if(r.on===undefined) r.on=true;
+      if(!r.blocks) r.blocks=[];
+      if(!r.stats) r.stats=[];
+      ["eyebrow","dek","aula","prof","dur","cover","coverCap"].forEach(function(k){ if(r[k]===undefined) r[k]=""; });
+      r.blocks.forEach(function(bl){
+        if(!bl.id) bl.id="b"+Math.random().toString(36).slice(2,7);
+        if(bl.on===undefined) bl.on=true;
+        if(bl.type==="texto"||bl.type==="resumo"){ if(bl.html===undefined) bl.html=""; }
+        else { if(!bl.items) bl.items=[];
+          bl.items.forEach(function(x){
+            if(!x.id) x.id="i"+Math.random().toString(36).slice(2,7);
+            if((bl.type==="temas"||bl.type==="casos") && !x.refs) x.refs=[];
+          });
+        }
+      });
+    });
     (c.groups||[]).forEach(function(g){ if(g.leader===undefined)g.leader=""; });
   });
   if(o.reportagem){
@@ -2686,7 +3911,8 @@ function renderFeed(){
   $("#feedWrap").innerHTML='<div class="feed">'+list.slice(0,12).map(function(x){
     return '<div class="fitem" style="--cc:'+x.c.color+'"><div class="rail"><span class="pt"></span><span class="ln"></span></div>'
       +'<div class="bd"><div class="dt">'+dLong(x.f.date)+"</div><h4>"+esc(x.f.title)+"</h4>"
-      +(x.f.notes?"<p>"+esc(x.f.notes)+"</p>":"")+'<div class="src">'+esc(x.c.name)+"</div></div></div>";
+      +(x.f.notes?(hasResumo(x.f)?"<p>"+esc(snip(x.f.notes,190))+"</p>":rtBlock(x.f.notes)):"")
+      +resumoBadge(x.c,x.f)+'<div class="src">'+esc(x.c.name)+"</div></div></div>";
   }).join("")+"</div>";
 }
 
@@ -2720,7 +3946,7 @@ function renderServices(){
         +(s.email?'<a class="btn sm primary" href="'+mailto(s.email,s.tplSubject,s.tplBody)+'">Abrir no e-mail</a>':"")
         +"</div></div></div>";
     }
-    if(s.warning) h+='<div class="warn"><b>Atenção:</b> '+esc(s.warning)+"</div>";
+    if(s.warning) h+='<div class="warn"><b>Atenção:</b> <span class="rt rt-inline">'+rich(s.warning)+"</span></div>";
     return h+"</div>";
   }).join("");
   $$("#svcGrid [data-tog]").forEach(function(el){
@@ -2741,7 +3967,7 @@ function renderContacts(){
       : '<a class="mail" href="https://portalamericas.instructure.com" target="_blank" rel="noopener">🌐 <span>Contato pelo Canvas</span></a>';
     return '<div class="pcard" style="--cc:'+t.color+'"><div class="role">'+esc(t.coord?"Coordenação":t.role)+"</div>"
       +'<div class="who">'+avatarHTML(t,"s44")+'<div><div class="nm">'+esc(t.name)+'</div><div class="sm">'+esc(t.role)+"</div></div></div>"
-      +'<div class="mailrow">'+mail+"</div>"+(t.note?'<div class="note">'+esc(t.note)+"</div>":"")
+      +'<div class="mailrow">'+mail+"</div>"+(t.note?'<div class="note rt">'+rich(t.note)+"</div>":"")
       +((t.links||[]).length?'<div class="tlinks">'+t.links.map(function(l){
           return '<a class="tlink" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.icon||"🔗")+" "+esc(l.label)+"</a>";
         }).join("")+"</div>":"")
@@ -2776,7 +4002,7 @@ function renderHero(){
   $("#hEyebrow").textContent=DB.meta.eyebrow;
   $("#hTitle").textContent=DB.meta.title;
   $("#hAccent").textContent=DB.meta.titleAccent;
-  $("#hIntro").innerHTML=DB.meta.intro;
+  $("#hIntro").innerHTML=rich(DB.meta.intro);
   $("#hUpdated").textContent=DB.meta.updated;
   $("#brandSub").textContent="— "+DB.meta.titleAccent;
   document.title=DB.meta.title+" — "+DB.meta.titleAccent+" · Hub do Aluno";
@@ -2845,7 +4071,7 @@ function renderLog(){
   $("#logBody").innerHTML = list.length
     ? list.map(function(x){
         return '<div class="logitem"><div class="dt">'+esc(logLabel(x.at))+"</div>"
-          +'<div class="bd"><b>'+esc(x.title)+"</b>"+(x.text?"<p>"+esc(x.text)+"</p>":"")
+          +'<div class="bd"><b>'+esc(x.title)+"</b>"+(x.text?rtBlock(x.text):"")
           +((x.changes||[]).length?'<ul class="chlist">'+x.changes.map(function(m){return "<li>"+esc(m)+"</li>";}).join("")+"</ul>":"")
           +"</div></div>";
       }).join("")
@@ -2880,7 +4106,7 @@ var piTab="novidades";
 function renderPI(){
   var p=DB.pi||{}, hoje=dParse(spNow().date), due=dParse(p.dueStart), n=due?dayDiff(hoje,due):null;
   $("#piHero").innerHTML='<div class="pi-hero"><div class="lbl">'+esc(p.name||"Projeto Integrador")+"</div>"
-    +"<h3>"+esc(p.edition||"")+"</h3>"+(p.intro?"<p>"+esc(p.intro)+"</p>":"")
+    +"<h3>"+esc(p.edition||"")+"</h3>"+(p.intro?rtBlock(p.intro):"")
     +'<div class="pi-dates">'
     +'<div class="d"><small>Entrega</small><b>'+piWindowLabel()+"</b></div>"
     +'<div class="d"><small>Faltam</small><b>'+(n===null?"—":(n>0?n+(n===1?" dia":" dias"):(hoje>(dParse(p.dueEnd)||due)?"encerrado":"é agora")))+"</b></div>"
@@ -2892,14 +4118,14 @@ function renderPI(){
     ? '<div class="feed">'+news.map(function(x){
         return '<div class="fitem" style="--cc:#5fcfa4"><div class="rail"><span class="pt"></span><span class="ln"></span></div>'
           +'<div class="bd"><div class="dt">'+dLong(x.date)+"</div><h4>"+esc(x.title)+"</h4>"
-          +(x.text?"<p>"+esc(x.text)+"</p>":"")+"</div></div>";
+          +(x.text?rtBlock(x.text):"")+"</div></div>";
       }).join("")+"</div>"
     : '<div class="empty-state"><b>Sem novidades por enquanto</b>Os avisos sobre o PI aparecem aqui.</div>';
 
   var rules=p.rules||[];
   $("#piRules").innerHTML = rules.length
     ? rules.map(function(r,i){ return '<div class="rule"><span class="n">'+(i+1)+"</span><div>"
-        +"<b>"+esc(r.title)+"</b>"+(r.text?"<p>"+esc(r.text)+"</p>":"")+"</div></div>"; }).join("")
+        +"<b>"+esc(r.title)+"</b>"+(r.text?rtBlock(r.text):"")+"</div></div>"; }).join("")
     : '<div class="empty-state"><b>Regras ainda não publicadas</b>As instruções entram aqui assim que forem divulgadas.</div>';
 
   $("#piPodium").innerHTML = buildPodium() || '<div class="empty-state"><b>Pódio do '+esc(p.prizeName||"Feras")+' ainda vazio</b>'
@@ -2931,7 +4157,7 @@ function renderNotices(){
           +(n.image?'<img src="'+esc(n.image)+'" alt="">':"")
           +'<div class="nb"><div class="nd">'+esc(logLabel(n.at))+"</div>"
           +"<h4>"+esc(n.title)+"</h4>"
-          +(n.text?"<p>"+esc(n.text)+"</p>":"")
+          +(n.text?rtBlock(n.text):"")
           +(n.linkUrl?'<a class="na" href="'+esc(n.linkUrl)+'" target="_blank" rel="noopener">'
             +esc(n.linkLabel||"Abrir")+" ↗</a>":"")
           +"</div></article>";
@@ -2945,12 +4171,28 @@ function renderNotices(){
 
 /* ---- PÓDIO (compartilhado home + página) ---- */
 var MEDALS={1:{e:"🥇",c:"#f0c14b",l:"1º lugar"},2:{e:"🥈",c:"#c9d0da",l:"2º lugar"},3:{e:"🥉",c:"#cd7f42",l:"3º lugar"}};
-function teamChips(str){
-  var nomes=String(str||"").split(/\s*[,;•·|]\s*| e (?=[A-ZÁÂÃÉÊÍÓÔÕÚÇ])/).map(function(x){return x.trim();}).filter(Boolean);
+var PARTIC={de:1,da:1,do:1,das:1,dos:1,e:1,di:1,del:1,della:1,la:1,le:1,van:1,von:1,"d'":1};
+function shortName(n){
+  var p=String(n||"").trim().replace(/\s+/g," ").split(" ").filter(Boolean);
+  if(!p.length) return "";
+  if(p.length===1) return p[0];
+  var i=p.length-1;
+  while(i>1 && PARTIC[p[i].toLowerCase()]) i--;
+  var last=p[i]||"";
+  if(PARTIC[last.toLowerCase()]) last=p[p.length-1];
+  return p[0]+" "+last.charAt(0).toUpperCase()+".";
+}
+function splitNames(str){
+  return String(str||"").split(/\s*[,;•·|\/]\s*|\s+e\s+(?=[A-ZÁÂÃÉÊÍÓÔÕÚÇ])/)
+    .map(function(x){return x.trim();}).filter(Boolean);
+}
+function teamChips(str,curto){
+  var nomes=splitNames(str);
   if(!nomes.length) return "";
   return '<div class="tmem-h">'+(nomes.length===1?"Integrante":"Integrantes ("+nomes.length+")")+"</div>"
-    +'<div class="tmem">'+nomes.map(function(n){
-      return "<span><i>"+esc(initials(n))+"</i>"+esc(n)+"</span>"; }).join("")+"</div>";
+    +'<div class="tmem'+(curto?" curto":"")+'">'+nomes.map(function(n){
+      var v=curto?shortName(n):n;
+      return '<span title="'+esc(n)+'"><i>'+esc(initials(n))+"</i>"+esc(v)+"</span>"; }).join("")+"</div>";
 }
 function podExtras(x){
   var out=(x.links||[]).map(function(l){
@@ -2960,20 +4202,22 @@ function podExtras(x){
   return out?'<div class="pod-links">'+out+"</div>":"";
 }
 function podStep(x){
-  var m=MEDALS[+x.place]||{e:"🏅",c:"#6fa8ff",l:"Destaque"};
-  return '<div class="pstep p'+(+x.place||4)+'" style="--cc:'+m.c+'">'
+  var pl=+x.place||4, m=MEDALS[pl]||{e:"🏅",c:"#6fa8ff",l:"Destaque"};
+  return '<div class="pcol p'+pl+'" style="--cc:'+m.c+'">'
+    +'<div class="pstep p'+pl+'">'
     +(x.logo?'<div class="plogo"><img src="'+x.logo+'" alt=""></div>':'<div class="crown">'+m.e+"</div>")
     +'<span class="plc">'+m.l+"</span><h4>"+esc(x.title)+"</h4>"
-    +(x.pitch?"<p>"+esc(x.pitch)+"</p>":"")
-    +teamChips(x.team)+podExtras(x)
-    +'<div class="bar3"></div></div>';
+    +(x.pitch?rtBlock(x.pitch):"")
+    +teamChips(x.team,true)+podExtras(x)
+    +'<div class="bar3"></div></div>'
+    +'<div class="ped" aria-hidden="true"><span>'+(pl<=3?pl:"")+"</span></div></div>";
 }
 function podRow(x){
   var m=MEDALS[+x.place]||{e:"🏅",c:"#6fa8ff",l:"Destaque"};
   return '<div class="pod" style="--cc:'+m.c+'"><div class="medal">'+(x.logo?'<img src="'+x.logo+'" alt="">':m.e)+"</div>"
     +'<div class="bd"><div class="top"><span class="pl">'+m.l+"</span></div>"
-    +"<h4>"+esc(x.title)+"</h4>"+(x.pitch?"<p>"+esc(x.pitch)+"</p>":"")
-    +teamChips(x.team)+podExtras(x)+"</div></div>";
+    +"<h4>"+esc(x.title)+"</h4>"+(x.pitch?rtBlock(x.pitch):"")
+    +teamChips(x.team,true)+podExtras(x)+"</div></div>";
 }
 function buildPodium(){
   var p=DB.pi||{};
@@ -3109,8 +4353,8 @@ function renderCoursePage(id){
         +'<div class="meta2">'+(t.type?'<span class="pill">'+esc(t.type)+"</span>":"")
         +(t.due?'<span class="pill">'+dLong(t.due)+"</span>":"")
         +(t.theme?'<span class="pill acc" style="--cc:'+c.color+'">'+esc(t.theme)+"</span>":"")+"</div>"
-        +(t.proposal?'<div class="fld"><div class="k">Proposta</div><p>'+esc(t.proposal)+"</p></div>":"")
-        +(t.notes?'<div class="fld"><div class="k">Observações</div><p>'+esc(t.notes)+"</p></div>":"")
+        +(t.proposal?'<div class="fld"><div class="k">Proposta</div>'+rtBlock(t.proposal)+"</div>":"")
+        +(t.notes?'<div class="fld"><div class="k">Observações</div>'+rtBlock(t.notes)+"</div>":"")
         +"</div>";
     }).join("")
     : '<div class="empty-state"><b>Nenhuma tarefa cadastrada</b>As entregas desta matéria aparecem aqui.</div>';
@@ -3126,7 +4370,7 @@ function renderCoursePage(id){
     ? '<div class="feed">'+fs.map(function(f){
         return '<div class="fitem" style="--cc:'+c.color+'"><div class="rail"><span class="pt"></span><span class="ln"></span></div>'
           +'<div class="bd"><div class="dt">'+dLong(f.date)+"</div><h4>"+esc(f.title)+"</h4>"
-          +(f.notes?"<p>"+esc(f.notes)+"</p>":"")+"</div></div>";
+          +(f.notes?rtBlock(f.notes):"")+resumoBadge(c,f)+"</div></div>";
       }).join("")+"</div>"
     : '<div class="empty-state"><b>Nenhuma aula registrada</b>O resumo das aulas aparece aqui.</div>';
 
@@ -3201,7 +4445,7 @@ function renderWorkBody(c,w){
   var v=w.vote||{}, ts=w.themes||[], win=v.result?(v.options||[]).filter(function(o){return o.id===v.result;})[0]:null;
   var h='<div class="pi-hero" style="--cc:'+c.color+';margin-bottom:16px">'
     +'<div class="lbl" style="color:'+c.color+'">Trabalho</div><h3>'+esc(w.title||"Trabalho em grupo")+"</h3>"
-    +(w.intro?"<p>"+w.intro+"</p>":"")
+    +(w.intro?rtBlock(w.intro):"")
     +'<div class="pi-dates">'
     +'<div class="d"><small>Entrega</small><b>'+(w.deadline?dLabel(w.deadline):"—")+"</b></div>"
     +'<div class="d"><small>Grupos</small><b>'+((w.groups||[]).length)+"</b></div>"
@@ -3237,7 +4481,7 @@ function renderWorkBody(c,w){
       var g=wOwner(w,t.id);
       return '<div class="theme'+(g?" taken":"")+'" style="--cc:'+(g?g.color:"#6f6d7b")+'">'
         +'<span class="num">'+(i+1)+"</span>"
-        +'<div class="bd"><h4>'+esc(t.title)+"</h4>"+(t.desc?"<p>"+esc(t.desc)+"</p>":"")+"</div>"
+        +'<div class="bd"><h4>'+esc(t.title)+"</h4>"+(t.desc?rtBlock(t.desc):"")+"</div>"
         +'<span class="tag3">'+(g?esc(g.name):"livre")+"</span></div>";
     }).join("")
     : '<div class="empty-state"><b>Os temas ainda não foram cadastrados</b>A lista do professor aparece aqui.</div>';
@@ -3460,14 +4704,205 @@ function renderPodium(){
 }
 
 /* ---- ROTEAMENTO ---- */
+
+/* ================= RESUMO DE AULA ================= */
+var AULA_NOMES={texto:"Texto",resumo:"Em resumo",timeline:"Linha do tempo",temas:"Temas em profundidade",
+  casos:"Casos práticos",citacoes:"Citações",indicacoes:"Indicações",galeria:"Imagens",
+  glossario:"Glossário",perguntas:"Para revisar",fontes:"Fontes"};
+var AULA_ICON={texto:"📝",resumo:"🧭",timeline:"🕰️",temas:"📚",casos:"🔍",citacoes:"❝",
+  indicacoes:"🎬",galeria:"🖼️",glossario:"🔤",perguntas:"❓",fontes:"🔗"};
+var IND_KIND={livro:{e:"📕",l:"Livro"},filme:{e:"🎬",l:"Filme"},serie:{e:"📺",l:"Série"},
+  artigo:{e:"📰",l:"Artigo"},video:{e:"▶️",l:"Vídeo"},podcast:{e:"🎧",l:"Podcast"},
+  site:{e:"🌐",l:"Site"},doc:{e:"📄",l:"Documento"},outro:{e:"🔖",l:"Indicação"}};
+
+function feedItem(c,fid){ var a=(c&&c.feed)||[]; for(var i=0;i<a.length;i++) if(a[i].id===fid) return a[i]; return null; }
+function hasResumo(f){ return !!(f&&f.resumo&&f.resumo.on); }
+function aulaHref(c,f){ return "#/m/"+c.id+"/a/"+f.id; }
+function feedAsc(c){ return ((c&&c.feed)||[]).slice().sort(function(a,z){return (a.date||"").localeCompare(z.date||"");}); }
+function aulaNum(c,f){ var a=feedAsc(c); for(var i=0;i<a.length;i++) if(a[i].id===f.id) return i+1; return 0; }
+function resumoBadge(c,f){
+  if(!hasResumo(f)) return "";
+  return '<a class="au-open" href="'+aulaHref(c,f)+'" style="--cc:'+c.color+'">'
+    +'<span class="ic">📖</span> Ler o resumo da aula <span class="ar">→</span></a>';
+}
+function blocosOn(r){ return ((r&&r.blocks)||[]).filter(function(b){return b&&b.on!==false;}); }
+function refChips(refs){
+  refs=(refs||[]).filter(function(x){return x&&(x.label||x.url);});
+  if(!refs.length) return "";
+  return '<div class="au-refs">'+refs.map(function(x){
+    var u=safeUrl(x.url);
+    return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(x.label||u)+' <i>↗</i></a>'
+           :'<span>'+esc(x.label||"")+"</span>";
+  }).join("")+"</div>";
+}
+
+function aulaBlockHTML(b,n,c){
+  var titulo=b.title||AULA_NOMES[b.type]||"Seção", body="", its=(b.items||[]);
+  if(b.type==="texto") body=rtBlock(b.html);
+  else if(b.type==="resumo") body='<div class="au-tldr">'+(rtBlock(b.html)||"")+"</div>";
+  else if(b.type==="timeline"){
+    body=its.length?'<div class="au-tl">'+its.map(function(x){
+      return '<article class="au-tli" style="--cc:'+esc(x.color||c.color)+'">'
+        +'<div class="yr"><b>'+esc(x.year||"—")+"</b></div>"
+        +'<div class="bd">'+(x.era?'<span class="era">'+esc(x.era)+"</span>":"")
+        +"<h4>"+esc(x.title||"")+"</h4>"+rtBlock(x.desc)+"</div></article>";
+    }).join("")+"</div>":"";
+  }
+  else if(b.type==="temas"){
+    body=its.length?'<div class="au-temas">'+its.map(function(x){
+      return '<article class="au-tema" style="--cc:'+c.color+'">'
+        +(x.eyebrow?'<div class="eb">'+esc(x.eyebrow)+"</div>":"")
+        +"<h3>"+esc(x.title||"")+"</h3>"
+        +(x.img?'<figure class="au-fig"><img src="'+esc(safeUrl(x.img))+'" alt="'+esc(x.title||"")+'">'
+          +(x.imgCap?"<figcaption>"+esc(x.imgCap)+"</figcaption>":"")+"</figure>":"")
+        +rtBlock(x.html)
+        +(x.note?'<div class="au-note"><b>Nota</b>'+rtBlock(x.note)+"</div>":"")
+        +refChips(x.refs)+"</article>";
+    }).join("")+"</div>":"";
+  }
+  else if(b.type==="casos"){
+    body=its.length?'<div class="au-casos">'+its.map(function(x,i){
+      return '<article class="au-caso" style="--cc:'+c.color+'"><span class="cn">'+("0"+(i+1)).slice(-2)+"</span>"
+        +"<h4>"+esc(x.title||"")+"</h4>"+rtBlock(x.html)+refChips(x.refs)+"</article>";
+    }).join("")+"</div>":"";
+  }
+  else if(b.type==="citacoes"){
+    body=its.length?'<div class="au-quotes">'+its.map(function(x){
+      return '<figure class="au-quote'+(x.big?" big":"")+'"><span class="qm">”</span>'
+        +'<blockquote>'+rich(x.text||"")+"</blockquote>"
+        +(x.attr?"<figcaption>"+esc(x.attr)+"</figcaption>":"")+"</figure>";
+    }).join("")+"</div>":"";
+  }
+  else if(b.type==="indicacoes"){
+    body=its.length?'<div class="au-inds">'+its.map(function(x){
+      var k=IND_KIND[x.kind]||IND_KIND.outro, u=safeUrl(x.url);
+      var inner='<span class="ik">'+k.e+"</span><div class=\"ib\"><div class=\"it\">"+esc(x.title||"")+"</div>"
+        +(x.meta?'<div class="im">'+esc(x.meta)+"</div>":"")
+        +(x.desc?'<div class="id2">'+rich(x.desc)+"</div>":"")
+        +'<span class="ik2">'+k.l+"</span></div>"+(u?'<span class="iar">↗</span>':"");
+      return u?'<a class="au-ind" href="'+esc(u)+'" target="_blank" rel="noopener">'+inner+"</a>"
+             :'<div class="au-ind">'+inner+"</div>";
+    }).join("")+"</div>":"";
+  }
+  else if(b.type==="galeria"){
+    body=its.length?'<div class="au-gal">'+its.map(function(x){
+      return '<figure class="au-gi"><img src="'+esc(safeUrl(x.src))+'" alt="'+esc(x.cap||"")+'" loading="lazy">'
+        +((x.cap||x.credit)?"<figcaption>"+esc(x.cap||"")
+          +(x.credit?'<span class="cr">'+esc(x.credit)+"</span>":"")+"</figcaption>":"")+"</figure>";
+    }).join("")+"</div>":"";
+  }
+  else if(b.type==="glossario"){
+    body=its.length?'<div class="au-glo">'+its.map(function(x){
+      return '<div class="gi"><b>'+esc(x.term||"")+"</b>"+rtBlock(x.def)+"</div>";
+    }).join("")+"</div>":"";
+  }
+  else if(b.type==="perguntas"){
+    body=its.length?'<div class="au-qs">'+its.map(function(x){
+      return '<details class="au-q"><summary>'+esc(x.q||"")+"</summary>"+(rtBlock(x.a)||"<div class='rt'></div>")+"</details>";
+    }).join("")+"</div>":"";
+  }
+  else if(b.type==="fontes"){
+    body=its.length?'<ol class="au-fontes">'+its.map(function(x){
+      var u=safeUrl(x.url);
+      return "<li>"+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(x.label||u)+" ↗</a>":esc(x.label||""))
+        +(x.note?'<span class="nt">'+esc(x.note)+"</span>":"")+"</li>";
+    }).join("")+"</ol>":"";
+  }
+  if(!body && !b.intro) return "";
+  return '<section class="au-sec reveal" id="blk-'+esc(b.id)+'">'
+    +'<div class="au-shead"><span class="sn">'+("0"+n).slice(-2)+"</span>"
+    +'<div><h2 class="serif">'+esc(titulo)+"</h2>"+(b.intro?"<p>"+rich(b.intro)+"</p>":"")+"</div></div>"
+    +body+"</section>";
+}
+
+function renderAulaPage(cid,fid){
+  var c=course(cid); if(!c) return false;
+  var f=feedItem(c,fid); if(!f||!f.resumo) return false;
+  var r=f.resumo, tc=teacher(c.teacher), bs=blocosOn(r);
+  var ord=feedAsc(c), pos=-1;
+  ord.forEach(function(x,i){ if(x.id===f.id) pos=i; });
+  var prev=pos>0?ord[pos-1]:null, next=pos>=0&&pos<ord.length-1?ord[pos+1]:null;
+  var profNome=r.prof||(tc?tc.name:"");
+  document.title=(f.title||"Resumo de aula")+" · "+c.name;
+
+  var h='<div class="au-prog" id="auProg"><i></i></div>'
+    +'<div class="wrap au-wrap" style="--cc:'+c.color+'">'
+    +'<div class="au-topline">'
+    +'<a class="cp-back" href="#/m/'+esc(c.id)+'">← '+esc(c.name)+"</a>"
+    +'<button class="au-print" id="auPrint" type="button">🖨️ Imprimir / PDF</button></div>'
+    +'<header class="au-hero">'
+    +'<div class="au-eb"><span class="cdot" style="background:'+c.color+'"></span>'
+    +esc(c.name)+(pos>=0?" · Aula "+(pos+1)+" de "+ord.length:"")+(r.eyebrow?" · "+esc(r.eyebrow):"")+"</div>"
+    +'<h1 class="serif">'+esc(f.title||"Resumo de aula")+"</h1>"
+    +(r.dek?'<p class="au-dek">'+rich(r.dek)+"</p>":"")
+    +'<div class="au-meta">'
+    +'<div class="mi"><small>Data</small><b>'+dLong(f.date)+"</b></div>"
+    +(r.aula?'<div class="mi"><small>Aula</small><b>'+esc(r.aula)+"</b></div>":"")
+    +(profNome?'<div class="mi"><small>Professor(a)</small><b>'+esc(profNome)+"</b></div>":"")
+    +(r.dur?'<div class="mi"><small>Duração</small><b>'+esc(r.dur)+"</b></div>":"")
+    +"</div>"
+    +((r.stats||[]).length?'<div class="au-stats">'+r.stats.map(function(s){
+        return '<div class="s"><small>'+esc(s.k||"")+"</small><b>"+esc(s.v||"")+"</b></div>"; }).join("")+"</div>":"")
+    +(r.cover?'<figure class="au-cover"><img src="'+esc(safeUrl(r.cover))+'" alt="">'
+      +(r.coverCap?"<figcaption>"+esc(r.coverCap)+"</figcaption>":"")+"</figure>":"")
+    +"</header>";
+
+  if(bs.length>1) h+='<nav class="au-nav" id="auNav">'+bs.map(function(b,i){
+    return '<button type="button" data-go="blk-'+esc(b.id)+'"><i>'+(AULA_ICON[b.type]||"•")+"</i>"
+      +esc(b.title||AULA_NOMES[b.type]||"Seção")+"</button>"; }).join("")+"</nav>";
+
+  var corpo=bs.map(function(b,i){ return aulaBlockHTML(b,i+1,c); }).join("");
+  h+=corpo||'<div class="empty-state"><b>Resumo em branco</b>Ainda não há blocos publicados nesta aula.</div>';
+
+  if(f.notes) h+='<section class="au-sec"><div class="au-shead"><span class="sn">✎</span><div><h2 class="serif">Anotações da aula</h2></div></div>'+rtBlock(f.notes)+"</section>";
+
+  h+='<div class="au-foot">'
+    +(prev?'<a class="au-pn" href="'+aulaHref(c,prev)+'"><small>← Aula anterior</small><b>'+esc(prev.title||"")+"</b></a>":'<span class="au-pn ghost"></span>')
+    +(next?'<a class="au-pn nx" href="'+aulaHref(c,next)+'"><small>Próxima aula →</small><b>'+esc(next.title||"")+"</b></a>":'<span class="au-pn ghost"></span>')
+    +"</div>"
+    +'<div class="au-end">Resumo de aula · '+esc(c.name)+" · "+esc(DB.meta.titleAccent||"")+"</div>"
+    +"</div>";
+
+  var cp=$("#coursePage");
+  cp.innerHTML=h; cp.style.setProperty("--cc",c.color);
+  $$("#auNav button").forEach(function(b){
+    b.addEventListener("click",function(){
+      var el=document.getElementById(b.getAttribute("data-go"));
+      if(el) el.scrollIntoView({behavior:REDUCE?"auto":"smooth",block:"start"});
+    });
+  });
+  var pb=$("#auPrint"); if(pb) pb.addEventListener("click",function(){ window.print(); });
+  bindAulaProgress();
+  return true;
+}
+var auProgBound=false;
+function bindAulaProgress(){
+  var upd=function(){
+    var b2=document.querySelector("#auProg i"); if(!b2) return;
+    var dh=document.documentElement.scrollHeight-window.innerHeight;
+    b2.style.transform="scaleX("+(dh>0?Math.min(1,Math.max(0,window.scrollY/dh)):0)+")";
+  };
+  upd();
+  if(!auProgBound){ auProgBound=true;
+    window.addEventListener("scroll",upd,{passive:true});
+    window.addEventListener("resize",upd,{passive:true});
+  }
+}
+
 function route(){
-  var h=location.hash||"", m=h.match(/^#\/m\/([A-Za-z0-9_-]+)(?:\/t\/([A-Za-z0-9_-]+))?/);
+  var h=location.hash||"", m=h.match(/^#\/m\/([A-Za-z0-9_-]+)(?:\/(t|a)\/([A-Za-z0-9_-]+))?/);
   var main=document.querySelector("main"), cp=$("#coursePage"), foot=document.querySelector("footer");
   if(h.indexOf("#/pi")===0){
     main.hidden=true; cp.hidden=false; renderPIPage(); window.scrollTo(0,0); initReveal(); return;
   }
   if(m && course(m[1])){
-    if(m[2]){ cpTab="trabalhos"; cpWorkId=m[2]; }
+    if(m[2]==="a"){
+      main.hidden=true; cp.hidden=false;
+      if(!renderAulaPage(m[1],m[3])){ location.hash="#/m/"+m[1]; return; }
+      if(foot) foot.hidden=false;
+      window.scrollTo(0,0); initReveal(); return;
+    }
+    if(m[2]==="t"){ cpTab="trabalhos"; cpWorkId=m[3]; }
     main.hidden=true; cp.hidden=false;
     renderCoursePage(m[1]);
     if(foot) foot.hidden=false;
@@ -3603,7 +5038,7 @@ function renderAllLight(){ renderNow();renderDue();renderSchedule();renderCourse
   if(!$("#coursePage").hidden){ var m=(location.hash||"").match(/^#\/m\/([A-Za-z0-9_-]+)/); if(m) renderCoursePage(m[1]); } }
 
 /* ---- DRAWERS ---- */
-var scrim=$("#scrim"),courseDrawer=$("#courseDrawer"),openCourseId=null,courseTab="tasks",courseOrigin=null,edWorkId="";
+var scrim=$("#scrim"),courseDrawer=$("#courseDrawer"),openCourseId=null,courseTab="tasks",courseOrigin=null,edWorkId="",edFeedId="";
 function openDrawer(el){
   $$(".drawer").forEach(function(d){ if(d!==el){d.classList.remove("on");d.setAttribute("aria-hidden","true");} });
   el.classList.add("on"); el.setAttribute("aria-hidden","false");
@@ -3640,6 +5075,10 @@ $$("#courseTabs button").forEach(function(b){
     var db=$("#courseBody"); db.classList.remove("swap"); void db.offsetWidth; db.classList.add("swap");
   });
 });
+function rteHost(id,v,ph,tools,extra){
+  return '<div class="rte-host"'+(id?' id="'+id+'"':"")+(extra||"")+' data-rte="'+(tools||"mini")+'" data-ph="'+esc(ph||"")+'">'
+    +'<textarea class="rte-src" hidden>'+esc(v||"")+"</textarea></div>";
+}
 function renderCourseBody(){
   var c=course(openCourseId); if(!c) return;
   var tc=teacher(c.teacher), av=$("#cdAvatar");
@@ -3658,7 +5097,7 @@ function renderCourseBody(){
       h+='<div class="trow'+(t.done?" done":"")+'" data-k="'+t.id+'">'
         +(PUBLIC?"":'<button class="chk'+(t.done?" on":"")+'" data-act="tdone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>')
         +'<div class="bd"><b>'+esc(t.title)+"</b><small>"+(t.type?esc(t.type)+" · ":"")+(t.due?dLong(t.due):"sem data")
-        +(t.theme?" · 🎬 "+esc(t.theme):"")+(t.notes?" · "+esc(t.notes):"")+"</small></div>"
+        +(t.theme?" · 🎬 "+esc(t.theme):"")+(t.notes?" · "+esc(snip(t.notes,90)):"")+"</small></div>"
         +'<span class="badge" style="--bc:'+bd.c+'">'+bd.txt+"</span>"
         +(PUBLIC?"":'<button class="xbtn" data-act="tdel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>')
         +"</div>";
@@ -3670,25 +5109,42 @@ function renderCourseBody(){
       +'<div class="field"><label>Tipo</label><select class="inp" id="ntType">'
       +["Trabalho","Prova","Leitura","Apresentação","Entrega","Outro"].map(function(o){return "<option>"+o+"</option>";}).join("")+"</select></div></div>"
       +'<div class="field"><label>Tema</label><input class="inp" id="ntTheme" placeholder="Ex.: Mobilidade urbana"></div>'
-      +'<div class="field"><label>Proposta</label><textarea class="inp" id="ntProp" placeholder="O que o professor pediu, formato, duração…"></textarea></div>'
+      +'<div class="field"><label>Proposta</label>'+rteHost("ntProp","","O que o professor pediu, formato, duração…","mini")+"</div>"
       +'<div class="field"><label>Observações</label><input class="inp" id="ntNotes" placeholder="Opcional"></div>'
       +'<button class="btn primary" style="width:100%" id="ntAdd">+ Adicionar tarefa</button></div>';
   }
   if(courseTab==="feed"){
+    if(!PUBLIC && edFeedId && window.RESUMO && feedItem(c,edFeedId)){
+      b.innerHTML=window.RESUMO.html(c,edFeedId);
+      window.RESUMO.bind(c,edFeedId,
+        function(){ edFeedId=""; renderCourseBody(); },
+        function(){ renderCourseBody(); });
+      return;
+    }
     var fs=(c.feed||[]).slice().sort(function(a,z){return (z.date||"").localeCompare(a.date||"");});
     h+='<div class="tasklist">';
     if(!fs.length) h+='<div class="empty-state" style="padding:24px"><b>Nenhuma aula registrada</b>'+(PUBLIC?"":"Anote abaixo o que foi dado.")+"</div>";
     fs.forEach(function(f){
-      h+='<div class="trow" data-k="'+f.id+'" style="align-items:flex-start"><div class="bd"><b>'+esc(f.title)+"</b><small>"+dLong(f.date)+"</small>"
-        +(f.notes?'<div style="font-size:12.5px;color:var(--txt-2);margin-top:5px;white-space:pre-wrap">'+esc(f.notes)+"</div>":"")+"</div>"
+      var temR=!!(f.resumo&&(f.resumo.blocks||[]).length);
+      h+='<div class="trow" data-k="'+f.id+'" style="align-items:flex-start"><div class="bd"><b>'+esc(f.title)+"</b><small>"+dLong(f.date)
+        +(temR?(f.resumo.on?" · resumo publicado":" · resumo em rascunho"):"")+"</small>"
+        +(f.notes?'<div style="font-size:12.5px;color:var(--txt-2);margin-top:5px">'+esc(snip(f.notes,140))+"</div>":"")
+        +(PUBLIC?(hasResumo(f)?'<a class="au-open" style="--cc:'+c.color+';margin-top:9px" href="'+aulaHref(c,f)+'"><span class="ic">📖</span> Ler o resumo <span class="ar">→</span></a>':"")
+                :'<div class="res-add"><button data-act="fres">'+(temR?"✎ Editar resumo":"📖 Criar resumo da aula")+"</button>"
+                  +(temR?'<button data-act="fview">Ver página ↗</button>':"")+"</div>")
+        +"</div>"
         +(PUBLIC?"":'<button class="xbtn" data-act="fdel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>')+"</div>";
     });
     h+="</div>";
     if(!PUBLIC) h+='<div class="addbox"><div class="lbl" style="margin-bottom:9px">Registrar aula</div>'
       +'<div class="row2"><div class="field"><label>Data</label><input class="inp" type="date" id="nfDate" value="'+spNow().date+'"></div>'
       +'<div class="field"><label>Tema</label><input class="inp" id="nfTitle" placeholder="Assunto da aula"></div></div>'
-      +'<div class="field"><label>Anotações</label><textarea class="inp" id="nfNotes" placeholder="O que foi dado, links, avisos…"></textarea></div>'
-      +'<button class="btn primary" style="width:100%" id="nfAdd">+ Registrar aula</button></div>';
+      +'<div class="field"><label>Anotações</label>'+rteHost("nfNotes","","O que foi dado, links, avisos…","full")+"</div>"
+      +'<button class="btn primary" style="width:100%" id="nfAdd">+ Registrar aula</button>'
+      +'<div class="res-tip" style="margin:9px 0 0">Depois de registrar, use “Criar resumo da aula” para montar a página completa (temas, linha do tempo, citações, indicações…).</div></div>'
+      +'<div class="addbox"><div class="lbl" style="margin-bottom:6px">Importar um resumo pronto</div>'
+      +'<div class="res-tip" style="margin:0 0 10px">Tem a página HTML do resumo (a que sai da transcrição) ou o texto? O painel lê o arquivo e monta a aula inteira sozinho.</div>'
+      +'<button class="btn" style="width:100%" id="nfImport">📥 Importar resumo de um arquivo</button></div>';
   }
   if(courseTab==="trabalho"&&!PUBLIC){
     c.works=c.works||[];
@@ -3709,7 +5165,7 @@ function renderCourseBody(){
         +'<label style="display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--txt-2);cursor:pointer;margin-bottom:12px">'
         +'<input type="checkbox" id="wkOn"'+(w.on!==false?" checked":"")+'> Mostrar na página da matéria</label>'
         +'<div class="field"><label>Nome</label><input class="inp" data-wf="title" value="'+esc(w.title||"")+'"></div>'
-        +'<div class="field"><label>Apresentação</label><textarea class="inp" data-wf="intro">'+esc(w.intro||"")+'</textarea></div>'
+        +'<div class="field"><label>Apresentação</label>'+rteHost("",w.intro,"Do que se trata o trabalho…","full",' data-wfr="intro"')+"</div>"
         +'<div class="row2"><div class="field"><label>Entrega</label><input class="inp" type="date" data-wf="deadline" value="'+esc(w.deadline||"")+'"></div>'
         +'<div class="field"><label>Máx. por grupo</label><input class="inp" type="number" data-wf="groupSize" value="'+esc(w.groupSize||4)+'"></div></div></div>'
 
@@ -3739,7 +5195,7 @@ function renderCourseBody(){
           +(o?'<span class="tag3" style="font-size:9.5px">'+esc(o.name)+"</span>":"")
           +'<button class="xbtn" data-act="wtdel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button></div>'
           +'<div class="field"><label>Título</label><input class="inp" data-wtf="'+j+'|title" value="'+esc(t.title||"")+'"></div>'
-          +'<div class="field"><label>Descrição</label><textarea class="inp" data-wtf="'+j+'|desc">'+esc(t.desc||"")+'</textarea></div></div>';
+          +'<div class="field"><label>Descrição</label>'+rteHost("",t.desc,"Sobre o tema…","mini",' data-wtfr="'+j+'"')+"</div></div>";
       });
       h+='<button class="btn" style="width:100%;margin-bottom:20px" id="wkAdd">+ Adicionar tema</button>';
 
@@ -3802,25 +5258,55 @@ function bindCourseBody(c){
     g('[data-act="tdone"]',function(){ c.tasks.forEach(function(t){if(t.id===k)t.done=!t.done;}); save(); renderCourseBody(); renderDue(); renderCourses(); });
     g('[data-act="tdel"]',function(){ c.tasks=c.tasks.filter(function(t){return t.id!==k;}); save(); renderCourseBody(); renderDue(); renderCourses(); toast("Tarefa removida"); });
     g('[data-act="fdel"]',function(){ c.feed=c.feed.filter(function(f){return f.id!==k;}); save(); renderCourseBody(); renderFeed(); renderCourses(); toast("Aula removida"); });
+    g('[data-act="fres"]',function(){
+      var f=feedItem(c,k); if(!f) return;
+      if(!f.resumo) f.resumo=window.RESUMO?window.RESUMO.novo():{on:true,blocks:[],stats:[]};
+      edFeedId=k; save(); renderCourseBody();
+    });
+    g('[data-act="fview"]',function(){ var f=feedItem(c,k); if(f){ closeDrawers(); location.hash=aulaHref(c,f); } });
   });
   var a=$("#ntAdd");
   if(a) a.addEventListener("click",function(){
     var ti=$("#ntTitle").value.trim(); if(!ti){$("#ntTitle").focus();return toast("Escreva o nome da tarefa");}
     c.tasks=c.tasks||[];
     c.tasks.push({id:uid("k"),title:ti,due:$("#ntDue").value,done:false,type:$("#ntType").value,
-      theme:($("#ntTheme")||{}).value||"",proposal:($("#ntProp")||{}).value||"",notes:$("#ntNotes").value.trim()});
+      theme:($("#ntTheme")||{}).value||"",proposal:(window.RTE?RTE.value($("#ntProp")):""),notes:$("#ntNotes").value.trim()});
     save(); renderCourseBody(); renderDue(); renderCourses(); toast("Tarefa adicionada");
+  });
+  var fim=$("#nfImport");
+  if(fim) fim.addEventListener("click",function(){
+    if(!window.IMPORT) return toast("Importador indisponível");
+    IMPORT.open({mode:"new",onDone:function(modo,d){
+      var f={id:uid("f"),date:d.date,title:d.title,notes:"",
+        resumo:{on:true,eyebrow:d.eyebrow||"",dek:d.dek||"",aula:"",prof:"",dur:"",cover:"",coverCap:"",
+                stats:d.stats||[],blocks:d.blocks||[]}};
+      c.feed=c.feed||[]; c.feed.unshift(f);
+      edFeedId=f.id; save(); renderCourseBody(); renderFeed(); renderCourses();
+      toast("Resumo importado — confira e publique");
+    }});
   });
   var fa=$("#nfAdd");
   if(fa) fa.addEventListener("click",function(){
     var ti=$("#nfTitle").value.trim(); if(!ti){$("#nfTitle").focus();return toast("Escreva o tema da aula");}
     c.feed=c.feed||[];
-    c.feed.push({id:uid("f"),date:$("#nfDate").value||spNow().date,title:ti,notes:$("#nfNotes").value.trim()});
+    c.feed.push({id:uid("f"),date:$("#nfDate").value||spNow().date,title:ti,notes:(window.RTE?RTE.value($("#nfNotes")):"")});
     save(); renderCourseBody(); renderFeed(); renderCourses(); toast("Aula registrada");
   });
   $$("[data-f]",b).forEach(function(inp){
     inp.addEventListener("input",function(){ c[inp.getAttribute("data-f")]=inp.value; save(); renderAllLight(); $("#cdTitle").textContent=c.name; });
   });
+  if(window.RTE){
+    var W0=(c.works||[]).filter(function(x){return x.id===edWorkId;})[0];
+    $$("[data-wfr]",b).forEach(function(host){
+      RTE.mount(host,{tools:"full",onChange:function(v){ if(W0){ W0[host.getAttribute("data-wfr")]=v; save(); renderAllLight(); } }});
+    });
+    $$("[data-wtfr]",b).forEach(function(host){
+      RTE.mount(host,{tools:"mini",onChange:function(v){
+        var k=+host.getAttribute("data-wtfr");
+        if(W0&&W0.themes&&W0.themes[k]){ W0.themes[k].desc=v; save(); renderAllLight(); } }});
+    });
+    RTE.mountAll(b,function(){});
+  }
 
   /* trabalhos da matéria */
   var alunos=DB.meta.students||[];
@@ -4013,6 +5499,9 @@ return { get DB(){return DB;}, set DB(v){DB=v;}, SEED:SEED, KEY:KEY, ORIGINAL_HT
   applyLayout:applyLayout, sectionList:sectionList, SECNAMES:SECNAMES,
   renderNotices:renderNotices, renderCoursePage:renderCoursePage, route:route, wOwner:wOwner, wTheme:wTheme,
   renderBdays:renderBdays, MESESL:MESESL, renderPIPage:renderPIPage,
-  applyTheme:applyTheme, TKEY:TKEY };
+  applyTheme:applyTheme, TKEY:TKEY, renderCourseBody:renderCourseBody, renderDue:renderDue,
+  sanitize:sanitize, rich:rich, rtBlock:rtBlock, plain:plain, snip:snip, safeUrl:safeUrl, isRich:isRich,
+  renderAulaPage:renderAulaPage, feedItem:feedItem, hasResumo:hasResumo, aulaHref:aulaHref, feedAsc:feedAsc,
+  AULA_NOMES:AULA_NOMES, AULA_ICON:AULA_ICON, IND_KIND:IND_KIND, dLong:dLong, dLabel:dLabel, renderFeed:renderFeed };
 })();
 </script></body></html>
